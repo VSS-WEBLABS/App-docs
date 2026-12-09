@@ -725,6 +725,86 @@
     });
   }
 
+  /* ---------- Header dropdowns (Features / Library / More) ---------- */
+  function initDrops() {
+    var items = GB.$$("[data-drop]");
+    if (!items.length) return;
+    var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var set = function (item, open) {
+      var btn = GB.$(".Nav_trigger", item);
+      var panel = GB.$(".Nav_panel", item);
+      btn.setAttribute("aria-expanded", String(open));
+      panel.dataset.open = String(open);
+    };
+    var closeAll = function (except) {
+      items.forEach(function (it) {
+        if (it !== except) set(it, false);
+      });
+    };
+    GB.closeDrops = closeAll;
+    items.forEach(function (item) {
+      var btn = GB.$(".Nav_trigger", item);
+      var panel = GB.$(".Nav_panel", item);
+      var timer = 0;
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        closeAll(item);
+        set(item, open);
+      });
+      if (hoverable) {
+        var enter = function () {
+          clearTimeout(timer);
+          closeAll(item);
+          set(item, true);
+        };
+        var leave = function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            set(item, false);
+          }, 180);
+        };
+        btn.addEventListener("mouseenter", enter);
+        panel.addEventListener("mouseenter", enter);
+        btn.addEventListener("mouseleave", leave);
+        panel.addEventListener("mouseleave", leave);
+      }
+      item.addEventListener("focusout", function (e) {
+        if (!item.contains(e.relatedTarget)) set(item, false);
+      });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          set(item, false);
+          btn.focus();
+        }
+      });
+      // A link to a section of the page you are already on: close and scroll there.
+      GB.$$("a", panel).forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          set(item, false);
+          var url = new URL(a.href, location.href);
+          if (url.hash && url.pathname === location.pathname) {
+            var el = document.getElementById(url.hash.slice(1));
+            if (el) {
+              e.preventDefault();
+              scrollToTarget(el, 0);
+              history.replaceState(null, "", url.hash);
+            }
+          }
+        });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-drop]")) closeAll();
+    });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (window.scrollY > 420) closeAll();
+      },
+      { passive: true }
+    );
+  }
+
   /* ---------- Motion ---------- */
   function scrollToTarget(target, offset, immediate) {
     var y = typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY + (offset || 0);
@@ -778,6 +858,7 @@
     var y = GB.$("[data-year]");
     if (y) y.textContent = String(new Date().getFullYear());
     initHeader();
+    initDrops();
 
     if (!GB.motion()) {
       d.classList.remove("js-motion");

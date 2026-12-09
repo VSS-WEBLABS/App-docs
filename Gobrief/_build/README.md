@@ -6,7 +6,7 @@ files for GitHub Pages. Not published (Jekyll skips folders starting with `_`).
 | Path | What |
 | --- | --- |
 | `_build/pages/*.html` | Page sources. First line is a JSON header (title, nav, script…) |
-| `_build/build.mjs` | Wraps each page in the shared head/header/footer → `Gobrief/<page>.html` |
+| `_build/build.mjs` | Wraps each page in the shared head/header/footer → `Gobrief/<page>.html`. The top nav (Features ▾ · Library ▾ · Tracks · Plans · Pricing · FAQ · More ▾) and the mobile menu are defined here; shelves are read from `data.js` |
 | `assets/css/site.css` | `globals.css` + every CSS module of the redesign, classes renamed `Component_class` |
 | `assets/js/catalog.js` | The catalog model built from `data.js` / `data-details.js` |
 | `assets/js/site.js` | Header, Lenis + GSAP, reveals, and shared components (covers, cards, phone, quiz, plan path) |

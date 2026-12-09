@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="assets/img/GoBriefIcon.png" />
     <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/site.css?v=20261209" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261209b" />
     <script>(function(){var d=document.documentElement,off=/[?&](static|noanim)(=|&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);d.dataset.motion=off?'off':'on';if(!off){d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},4000)}document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-cover'))t.style.visibility='hidden'},true)})();</script>
   </head>
   <body data-home>
@@ -28,15 +28,27 @@
           <img src="assets/brand/gobrief-mark.webp" alt="" width="30" height="30" class="Header_mark" />
           <span class="Header_wordmark">GoBrief</span>
         </a>
-        <nav class="Header_nav" aria-label="Primary">
-          <a href="how-it-works.html" class="Header_navLink">How it works</a>
-          <a href="library.html" class="Header_navLink">Library</a>
+        <nav class="Header_nav Nav_root" aria-label="Primary">
+          <div class="Nav_item" data-drop>
+            <button type="button" class="Header_navLink Nav_trigger" aria-expanded="false" aria-controls="nav-features">Features<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" class="Nav_chev"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="Nav_panel" id="nav-features" data-open="false"><div class="Nav_col"><p class="Nav_head">On the homepage</p><a href="how-it-works.html" class="Nav_link"><span class="Nav_linkLabel">How it works</span><span class="Nav_linkText">Find, read, listen, remember</span></a><a href="index.html#distill" class="Nav_link"><span class="Nav_linkLabel">From book to brief</span><span class="Nav_linkText">What a 15-minute brief keeps</span></a><a href="index.html#listen" class="Nav_link"><span class="Nav_linkLabel">Read &amp; listen</span><span class="Nav_linkText">Audio, text, offline, streaks</span></a><a href="index.html#remember" class="Nav_link"><span class="Nav_linkLabel">Quizzes</span><span class="Nav_linkText">240 questions, every answer explained</span></a><a href="index.html#paths" class="Nav_link"><span class="Nav_linkLabel">Guided plans</span><span class="Nav_linkText">12 multi-day challenges</span></a><a href="index.html#tracks" class="Nav_link"><span class="Nav_linkLabel">Curated tracks</span><span class="Nav_linkText">17 reading lists, in order</span></a></div></div>
+          </div>
+          <div class="Nav_item" data-drop>
+            <button type="button" class="Header_navLink Nav_trigger" aria-expanded="false" aria-controls="nav-library">Library<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" class="Nav_chev"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="Nav_panel Nav_panel--wide" id="nav-library" data-open="false"><div class="Nav_col"><a href="library.html" class="Nav_link"><span class="Nav_linkLabel">The library</span><span class="Nav_linkText">All 500 briefs on 15 shelves</span></a><a href="explore.html" class="Nav_link"><span class="Nav_linkLabel">Search all books</span><span class="Nav_linkText">Filter by shelf, length and name</span></a><a href="authors.html" class="Nav_link"><span class="Nav_linkLabel">Authors</span><span class="Nav_linkText">Every author, A to Z</span></a><a href="index.html#library" class="Nav_link"><span class="Nav_linkLabel">Library tour</span><span class="Nav_linkText">The covers and shelves, on the homepage</span></a></div><div class="Nav_col Nav_col--shelves"><p class="Nav_head">15 shelves</p><div class="Nav_shelves"><a href="shelf.html?s=self-growth" class="Nav_shelf"><img src="assets/shelves/self-growth.webp" alt="" width="28" height="28" loading="lazy" /><span>Self-Growth</span><b>68</b></a><a href="shelf.html?s=business-and-career" class="Nav_shelf"><img src="assets/shelves/business-and-career.webp" alt="" width="28" height="28" loading="lazy" /><span>Business &amp; Career</span><b>73</b></a><a href="shelf.html?s=fiction" class="Nav_shelf"><img src="assets/shelves/fiction.webp" alt="" width="28" height="28" loading="lazy" /><span>Fiction</span><b>5</b></a><a href="shelf.html?s=productivity" class="Nav_shelf"><img src="assets/shelves/productivity.webp" alt="" width="28" height="28" loading="lazy" /><span>Productivity</span><b>29</b></a><a href="shelf.html?s=home-and-environment" class="Nav_shelf"><img src="assets/shelves/home-and-environment.webp" alt="" width="28" height="28" loading="lazy" /><span>Home &amp; Environment</span><b>9</b></a><a href="shelf.html?s=society-and-tech" class="Nav_shelf"><img src="assets/shelves/society-and-tech.webp" alt="" width="28" height="28" loading="lazy" /><span>Society &amp; Tech</span><b>99</b></a><a href="shelf.html?s=health" class="Nav_shelf"><img src="assets/shelves/health.webp" alt="" width="28" height="28" loading="lazy" /><span>Health</span><b>21</b></a><a href="shelf.html?s=family" class="Nav_shelf"><img src="assets/shelves/family.webp" alt="" width="28" height="28" loading="lazy" /><span>Family</span><b>21</b></a><a href="shelf.html?s=sports-and-fitness" class="Nav_shelf"><img src="assets/shelves/sports-and-fitness.webp" alt="" width="28" height="28" loading="lazy" /><span>Sports &amp; Fitness</span><b>8</b></a><a href="shelf.html?s=personalities" class="Nav_shelf"><img src="assets/shelves/personalities.webp" alt="" width="28" height="28" loading="lazy" /><span>Personalities</span><b>44</b></a><a href="shelf.html?s=happiness" class="Nav_shelf"><img src="assets/shelves/happiness.webp" alt="" width="28" height="28" loading="lazy" /><span>Happiness</span><b>11</b></a><a href="shelf.html?s=spirituality" class="Nav_shelf"><img src="assets/shelves/spirituality.webp" alt="" width="28" height="28" loading="lazy" /><span>Spirituality</span><b>29</b></a><a href="shelf.html?s=leadership" class="Nav_shelf"><img src="assets/shelves/leadership.webp" alt="" width="28" height="28" loading="lazy" /><span>Leadership</span><b>23</b></a><a href="shelf.html?s=money-and-investment" class="Nav_shelf"><img src="assets/shelves/money-and-investment.webp" alt="" width="28" height="28" loading="lazy" /><span>Money &amp; Investment</span><b>44</b></a><a href="shelf.html?s=negotiation" class="Nav_shelf"><img src="assets/shelves/negotiation.webp" alt="" width="28" height="28" loading="lazy" /><span>Negotiation</span><b>16</b></a></div></div></div>
+          </div>
           <a href="tracks.html" class="Header_navLink">Tracks</a>
           <a href="plans.html" class="Header_navLink">Plans</a>
           <a href="pricing.html" class="Header_navLink">Pricing</a>
+          <a href="faq.html" class="Header_navLink">FAQ</a>
+          <div class="Nav_item" data-drop>
+            <button type="button" class="Header_navLink Nav_trigger" aria-expanded="false" aria-controls="nav-more">More<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" class="Nav_chev"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="Nav_panel" id="nav-more" data-open="false"><div class="Nav_col"><a href="about.html" class="Nav_link"><span class="Nav_linkLabel">About</span><span class="Nav_linkText">Depth without overwhelm</span></a><a href="contact.html" class="Nav_link"><span class="Nav_linkLabel">Contact</span><span class="Nav_linkText">Feedback, books, your data</span></a><a href="download.html" class="Nav_link"><span class="Nav_linkLabel">Download</span><span class="Nav_linkText">Get GoBrief on Google Play</span></a></div><div class="Nav_col Nav_col--legal"><p class="Nav_head">Legal</p><a href="privacy-policy.html" class="Nav_small">Privacy policy</a><a href="terms-of-service.html" class="Nav_small">Terms of service</a><a href="delete-account.html" class="Nav_small">Delete account &amp; data</a><a href="mailto:thealphadays@gmail.com" class="Nav_small Nav_mail">thealphadays@gmail.com</a></div></div>
+          </div>
         </nav>
         <div class="Header_actions">
           <a href="explore.html" class="Header_search" aria-label="Search the library"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a href="library.html" class="btn btn--ghost btn--sm Nav_explore">Explore library</a>
           <a href="download.html" class="btn btn--gold btn--sm">Get the app</a>
           <button type="button" class="Header_toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
         </div>
@@ -49,14 +61,20 @@
         <a href="index.html"><span class="mono">01</span>Home</a>
         <a href="how-it-works.html"><span class="mono">02</span>How it works</a>
         <a href="library.html"><span class="mono">03</span>Library</a>
-        <a href="tracks.html"><span class="mono">04</span>Tracks</a>
-        <a href="plans.html"><span class="mono">05</span>Plans</a>
-        <a href="pricing.html"><span class="mono">06</span>Pricing</a>
-        <a href="about.html"><span class="mono">07</span>About</a>
-        <a href="faq.html"><span class="mono">08</span>FAQ</a>
-        <a href="contact.html"><span class="mono">09</span>Contact</a>
+        <a href="explore.html"><span class="mono">04</span>Search all books</a>
+        <a href="authors.html"><span class="mono">05</span>Authors</a>
+        <a href="tracks.html"><span class="mono">06</span>Tracks</a>
+        <a href="plans.html"><span class="mono">07</span>Plans</a>
+        <a href="pricing.html"><span class="mono">08</span>Pricing</a>
+        <a href="faq.html"><span class="mono">09</span>FAQ</a>
+        <a href="about.html"><span class="mono">10</span>About</a>
+        <a href="contact.html"><span class="mono">11</span>Contact</a>
+        <a href="download.html"><span class="mono">12</span>Download</a>
       </nav>
       <div class="Header_menuFoot">
+        <div class="Nav_mGroup"><p class="Nav_head">On the homepage</p><div class="Nav_mChips"><a href="index.html#distill">From book to brief</a><a href="index.html#listen">Read &amp; listen</a><a href="index.html#remember">Quizzes</a><a href="index.html#paths">Guided plans</a><a href="index.html#tracks">Curated tracks</a></div></div>
+        <div class="Nav_mGroup"><p class="Nav_head">Shelves</p><div class="Nav_mChips"><a href="shelf.html?s=self-growth">Self-Growth</a><a href="shelf.html?s=business-and-career">Business &amp; Career</a><a href="shelf.html?s=fiction">Fiction</a><a href="shelf.html?s=productivity">Productivity</a><a href="shelf.html?s=home-and-environment">Home &amp; Environment</a><a href="shelf.html?s=society-and-tech">Society &amp; Tech</a><a href="shelf.html?s=health">Health</a><a href="shelf.html?s=family">Family</a><a href="shelf.html?s=sports-and-fitness">Sports &amp; Fitness</a><a href="shelf.html?s=personalities">Personalities</a><a href="shelf.html?s=happiness">Happiness</a><a href="shelf.html?s=spirituality">Spirituality</a><a href="shelf.html?s=leadership">Leadership</a><a href="shelf.html?s=money-and-investment">Money &amp; Investment</a><a href="shelf.html?s=negotiation">Negotiation</a></div></div>
+        <div class="Nav_mGroup"><p class="Nav_head">Legal</p><div class="Nav_mChips"><a href="privacy-policy.html">Privacy policy</a><a href="terms-of-service.html">Terms of service</a><a href="delete-account.html">Delete account &amp; data</a></div></div>
         <div class="Store_row" data-align="start">
           <a class="Store_store Store_play" href="https://play.google.com/store/apps/details?id=com.bookiepia.app" target="_blank" rel="noopener" aria-label="Get GoBrief on Google Play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.9 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.7 8.8 2.6-2.6 3.3 1.9c.9.5.9 1.7 0 2.2l-3.3 1.9-2.6-2.6-.4-.4.4-.4zM5.2 1.6l9.6 9.6-2.3 2.3L5.2 1.6zm0 20.8 7.3-11.9 2.3 2.3-9.6 9.6z"/></svg><span><small>Get it on</small>Google Play</span></a>
         </div>
@@ -202,7 +220,7 @@
     <script src="assets/js/data.js"></script>
     <script src="assets/js/catalog.js"></script>
     <script src="assets/js/amazon.js"></script>
-    <script src="assets/js/site.js?v=20261209"></script>
-    <script src="assets/js/pages/home.js?v=20261209"></script>
+    <script src="assets/js/site.js?v=20261209b"></script>
+    <script src="assets/js/pages/home.js?v=20261209b"></script>
   </body>
 </html>

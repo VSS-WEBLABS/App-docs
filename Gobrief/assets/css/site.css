@@ -835,7 +835,7 @@ ol {
   padding-top: 32px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 880px) {
   .Header_nav {
     display: none;
   }
@@ -851,7 +851,7 @@ ol {
     display: none;
   }
 }
-@media (min-width: 961px) {
+@media (min-width: 881px) {
   .Header_menu {
     display: none;
   }
@@ -6991,4 +6991,225 @@ ol {
 .DownloadPage_qrCode img {
   width: 100%;
   height: 100%;
+}
+
+/* ===== Nav (static site): dropdown menus in the header ===== */
+.Nav_root {
+  position: relative;
+  align-items: center;
+}
+.Nav_item {
+  position: static;
+}
+.Nav_trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.Nav_trigger[data-current="true"],
+.Nav_trigger[aria-expanded="true"] {
+  color: var(--text);
+  background: rgba(243, 238, 228, 0.06);
+}
+.Nav_chev {
+  opacity: 0.6;
+  transition: transform 0.3s var(--ease-out);
+}
+.Nav_trigger[aria-expanded="true"] .Nav_chev {
+  transform: rotate(180deg);
+}
+.Nav_panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 110;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+  min-width: 340px;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% -6px;
+  transition: opacity 0.25s var(--ease-out), translate 0.35s var(--ease-out), visibility 0s 0.25s;
+}
+/* A bridge over the gap, so the pointer can travel from trigger to panel. */
+.Nav_panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 16px;
+}
+.Nav_panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition: opacity 0.25s var(--ease-out), translate 0.35s var(--ease-out);
+}
+.Nav_panel--wide {
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-auto-flow: row;
+  width: min(760px, calc(100vw - 2 * var(--gutter)));
+}
+.Nav_col {
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+}
+.Nav_col--shelves,
+.Nav_col--legal {
+  padding: 6px 6px 6px 16px;
+  border-left: 1px solid var(--line);
+}
+.Nav_head {
+  padding: 10px 12px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.Nav_col--shelves .Nav_head,
+.Nav_col--legal .Nav_head {
+  padding-left: 0;
+}
+.Nav_link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+.Nav_link:hover,
+.Nav_link:focus-visible {
+  background: rgba(243, 238, 228, 0.06);
+}
+.Nav_linkLabel {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+.Nav_link:hover .Nav_linkLabel {
+  color: var(--gold-hi);
+}
+.Nav_linkText {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.Nav_shelves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+.Nav_shelf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+.Nav_shelf img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.Nav_shelf span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.Nav_shelf b {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+.Nav_shelf:hover {
+  color: var(--text);
+  background: rgba(243, 238, 228, 0.06);
+}
+.Nav_small {
+  padding: 7px 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.Nav_small:hover {
+  color: var(--gold-hi);
+}
+.Nav_mail {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  word-break: break-all;
+}
+
+/* Mobile menu: grouped chips under the big links */
+.Nav_mGroup {
+  margin-bottom: 22px;
+}
+.Nav_mGroup .Nav_head {
+  padding: 0 0 10px;
+}
+.Nav_mChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.Nav_mChips a {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.Nav_mChips a:hover {
+  color: var(--gold-hi);
+  border-color: rgba(220, 171, 82, 0.5);
+}
+
+/* Tighter header so every link fits from 880px up */
+@media (max-width: 1240px) {
+  .Nav_explore {
+    display: none;
+  }
+}
+@media (max-width: 1120px) and (min-width: 881px) {
+  .Header_inner {
+    gap: 14px;
+  }
+  .Header_nav {
+    gap: 0;
+  }
+  .Header_navLink {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .Header_wordmark {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 960px) and (min-width: 881px) {
+  .Header_search {
+    display: none;
+  }
 }
