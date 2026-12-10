@@ -3,243 +3,686 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trackforce</title>
-<meta name="description" content="Trackforce — your money, tracked on your phone.">
-<meta property="og:title" content="Trackforce">
-<meta property="og:description" content="Trackforce — your money, tracked on your phone.">
+<title>Trackforce — your money, tracked on your phone</title>
+<meta name="description" content="Trackforce keeps every rupee on your phone: bank SMS turned into drafts, budgets, investments, loans and shared bills. Encrypted on your device, no account needed, no ads or trackers.">
+<meta property="og:title" content="Trackforce — your money, tracked on your phone">
+<meta property="og:description" content="Bank SMS, budgets, investments, loans and shared bills, kept encrypted on your phone. No ads, no trackers.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F5F2EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D0C0F" media="(prefers-color-scheme: dark)">
+<meta property="og:image" content="https://vss-weblabs.github.io/App-docs/Trackforce/app-icon.png">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <style>
-  /* Trackforce legal pages — Porcelain (light) and Onyx (dark), the app's own themes. */
+  @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-Italic-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist"; src: url("../Gobrief/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("../Gobrief/assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+  /* "Ink and Paper" — the Trackforce web palette. */
   :root {
     color-scheme: light dark;
-    --bg: #F5F2EF; --bg2: #FFFFFF; --bg3: #EEE9E5;
-    --line: #E6E0DB; --line2: #D3CBC5;
-    --ink: #18151B; --ink2: #5F5863; --ink3: #6F6771;
-    --rose: #985761; --rose-soft: rgba(154,88,98,.09); --rose-line: rgba(154,88,98,.28);
-    --pos: #1A774C; --pos-soft: rgba(29,134,85,.10);
-    --neg: #BB3E2C; --neg-soft: rgba(191,63,45,.09);
-    --info: #3454B4; --info-soft: rgba(52,84,180,.09);
-    --shadow: 0 1px 2px rgba(24,18,22,.04), 0 10px 28px rgba(24,18,22,.07);
-    --glow: rgba(154,88,98,.10);
-    --hero-from: #221D24; --hero-to: #110F13; --hero-ink: #F6EEE8; --hero-muted: #CDBBB7; --hero-glow: rgba(233,170,150,.24);
-    --rg: linear-gradient(135deg, #FCE5D9 0%, #E7AE9C 24%, #B8717B 47%, #F4CDBE 66%, #CC8E89 82%, #94515B 100%);
-    --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
-    --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --page: #F6F2EA; --surface: #FBF9F4; --surface-2: #F1ECE2; --surface-3: #E8E1D3; --raised: #FFFFFF;
+    --ink: #1B1812; --ink-2: #57524A; --ink-3: #6F685C;
+    --hairline: #E4DDCF; --edge: rgba(27,24,18,.10); --edge-strong: rgba(27,24,18,.18);
+    --accent: #0F7A8C; --accent-ink: #FFFFFF; --accent-text: #0B6A7A; --accent-soft: rgba(15,122,140,.09); --accent-soft-2: rgba(15,122,140,.16);
+    --violet: #4A3AA7; --orange: #EB6834; --blue: #2A78D6; --green-c: #1BAF7A; --amber: #EDA100; --pink: #E87BA4;
+    --positive: #137A3E; --negative: #B42A20; --warn: #8A5800;
+    --shadow-xs: 0 1px 2px rgba(41,33,20,.06);
+    --shadow-sm: 0 1px 2px rgba(41,33,20,.05), 0 2px 8px -2px rgba(41,33,20,.08);
+    --shadow-md: 0 2px 4px rgba(41,33,20,.04), 0 12px 28px -8px rgba(41,33,20,.14);
+    --shadow-lg: 0 4px 10px rgba(41,33,20,.05), 0 32px 64px -16px rgba(41,33,20,.22);
+    --highlight: inset 0 1px 0 rgba(255,255,255,.7);
+    --glow-a: rgba(15,122,140,.16); --glow-b: rgba(235,104,52,.10); --glow-c: rgba(74,58,167,.08);
+    --grain: .045; --grid-line: rgba(27,24,18,.05); --device: #1B1812;
+    --display: "Fraunces", Georgia, serif;
+    --sans: "Geist", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", "SFMono-Regular", Menlo, monospace;
+    --ease: cubic-bezier(.22,1,.36,1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0D0C0F; --bg2: #17151A; --bg3: #221F26;
-      --line: #2A2630; --line2: #3B3641;
-      --ink: #F4EEE9; --ink2: #A79FA9; --ink3: #8C8591;
-      --rose: #E9B6A6; --rose-soft: rgba(233,182,166,.13); --rose-line: rgba(233,182,166,.30);
-      --pos: #6FD3A0; --pos-soft: rgba(111,211,160,.13);
-      --neg: #FF8F80; --neg-soft: rgba(255,143,128,.13);
-      --info: #9DB8FF; --info-soft: rgba(157,184,255,.13);
-      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.35);
-      --glow: rgba(233,170,150,.10);
+      --page: #0B0C0E; --surface: #121316; --surface-2: #1A1C20; --surface-3: #23252A; --raised: #17181C;
+      --ink: #F5F3EC; --ink-2: #B8B3A6; --ink-3: #9C9689;
+      --hairline: #24262A; --edge: rgba(245,243,236,.10); --edge-strong: rgba(245,243,236,.18);
+      --accent: #36C7D9; --accent-ink: #06252B; --accent-text: #5FD3E2; --accent-soft: rgba(54,199,217,.10); --accent-soft-2: rgba(54,199,217,.18);
+      --violet: #8F80F0;
+      --positive: #4FCF86; --negative: #F4857C; --warn: #F2B84E;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.4);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.35), 0 4px 12px -4px rgba(0,0,0,.45);
+      --shadow-md: 0 2px 4px rgba(0,0,0,.3), 0 16px 32px -10px rgba(0,0,0,.6);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,.35), 0 40px 80px -20px rgba(0,0,0,.7);
+      --highlight: inset 0 1px 0 rgba(255,255,255,.05);
+      --glow-a: rgba(54,199,217,.14); --glow-b: rgba(235,104,52,.08); --glow-c: rgba(143,128,240,.10);
+      --grain: .06; --grid-line: rgba(245,243,236,.045); --device: #000000;
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.68 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
-  }
-  body::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 520px; z-index: -1; pointer-events: none;
-    background: radial-gradient(60% 100% at 50% 0%, var(--glow), transparent 75%);
-  }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
   svg { flex: none; }
-  a { color: var(--rose); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rose-line); }
-  a:hover { text-decoration-color: currentColor; }
-  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
-  strong { font-weight: 650; }
-
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 10; background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+  :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft-2); border-radius: 10px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--ink); color: var(--page); padding: 9px 14px; border-radius: 10px; font-weight: 600; text-decoration: none; }
   .skip:focus { top: 12px; }
 
-  /* Top bar */
-  .topbar { max-width: 1080px; margin: 0 auto; padding: 18px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
-  .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-  .chip-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); font-size: 14px; text-decoration: none; }
-  .chip-link:hover { color: var(--rose); border-color: var(--rose-line); }
-  .chip-link svg { width: 16px; height: 16px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  /* Document layout */
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 72px; }
-  .doc { max-width: 720px; margin: 0 auto; min-width: 0; }
-  .toc-side { display: none; }
-  @media (min-width: 1024px) {
-    .with-toc { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 56px; justify-content: center; }
-    .with-toc .doc { margin: 0; }
-    .toc-side { display: block; position: sticky; top: 28px; align-self: start; max-height: calc(100vh - 56px); overflow: auto; padding-top: 52px; }
-    .toc-mobile { display: none; }
+  .display { font-family: var(--display); font-variation-settings: "opsz" 144, "SOFT" 30; font-weight: 520; letter-spacing: -.028em; line-height: .98; }
+  .grad { background-image: linear-gradient(100deg, var(--accent) 0%, var(--violet) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; padding-right: .04em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 500 11.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+  .h2 { margin: 14px 0 0; font-size: clamp(34px, 5.4vw, 54px); }
+  .sub { margin: 16px 0 0; max-width: 36em; color: var(--ink-2); font-size: 17.5px; line-height: 1.65; }
+
+  /* Atmosphere */
+  .atmos { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .ambient { position: absolute; inset: 0; background: radial-gradient(60% 50% at 18% 12%, var(--glow-a), transparent 70%), radial-gradient(50% 45% at 85% 20%, var(--glow-b), transparent 70%), radial-gradient(55% 50% at 50% 100%, var(--glow-c), transparent 70%); }
+  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); }
+  .grain { position: absolute; inset: 0; opacity: var(--grain); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .orb { position: absolute; left: 50%; top: -160px; width: 42rem; height: 42rem; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, var(--glow-a), transparent); filter: blur(40px); opacity: .7; }
+  @media (prefers-reduced-motion: no-preference) { .orb { animation: drift 18s ease-in-out infinite alternate; } }
+  @keyframes drift { to { transform: translateX(-46%) translateY(30px) scale(1.06); } }
+
+  /* Nav */
+  .nav-wrap { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--page) 74%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .nav-wrap.scrolled { border-bottom-color: var(--hairline); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; display: inline-grid; place-items: center; background: linear-gradient(140deg, var(--accent) 0%, #4A3AA7 100%); box-shadow: 0 6px 16px -6px var(--accent), inset 0 1px 0 rgba(255,255,255,.25); }
+  .mark svg { width: 19px; height: 19px; }
+  .links { display: flex; align-items: center; gap: 2px; }
+  .links a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 7px 11px; border-radius: 999px; }
+  .links a:hover { color: var(--ink); background: var(--surface-2); }
+  .links .hide { display: none; }
+  @media (min-width: 720px) { .links .hide { display: inline-block; } }
+  .links .pill-link { border: 1px solid var(--edge); background: var(--surface); margin-left: 6px; display: inline-flex; align-items: center; gap: 6px; }
+  .links .pill-link svg { width: 14px; height: 14px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 550; font-size: 15px; text-decoration: none; border: 1px solid transparent; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .2s, background .2s; }
+  .btn svg { width: 17px; height: 17px; transition: transform .3s var(--ease); }
+  .btn:hover svg.go { transform: translateX(3px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px -8px var(--accent), var(--highlight); }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--edge); box-shadow: var(--shadow-xs), var(--highlight); }
+  .btn-outline:hover { border-color: var(--edge-strong); }
+  .btn-soon { background: transparent; color: var(--ink-3); border: 1px dashed var(--edge-strong); cursor: default; }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; padding: 72px 0 40px; }
+  @media (min-width: 720px) { .hero { padding: 104px 0 56px; } }
+  .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); font: 500 12.5px/1.3 var(--mono); color: var(--ink-2); box-shadow: var(--shadow-xs), var(--highlight); }
+  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+  @media (prefers-reduced-motion: no-preference) { .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--warn); animation: ping 1.8s var(--ease) infinite; } }
+  @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+  .hero h1 { margin: 28px 0 0; max-width: 15em; font-size: clamp(42px, 7.6vw, 88px); }
+  .hero .sub { margin-left: auto; margin-right: auto; text-align: center; font-size: clamp(16.5px, 2vw, 19px); }
+  .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 30px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+  .trust li { display: inline-flex; align-items: center; gap: 8px; }
+  .trust svg { width: 16px; height: 16px; color: var(--accent-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fade { opacity: 0; transform: translateY(14px); animation: fadeup .8s var(--ease) forwards; }
+    @keyframes fadeup { to { opacity: 1; transform: none; } }
   }
 
-  .doc-head { padding: 40px 0 6px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
-  .eyebrow::before { content: ""; width: 18px; height: 1.5px; border-radius: 2px; background: var(--rg); }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 9vw, 56px); line-height: 1.04; letter-spacing: -.01em; margin: 12px 0 16px; }
-  .meta { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); font-size: 13.5px; }
-  .meta svg { width: 15px; height: 15px; color: var(--rose); }
-  .intro { font-size: 17px; color: var(--ink2); margin: 22px 0 0; }
+  /* Product stage: phone + floating cards */
+  .stage { position: relative; display: grid; place-items: center; margin-top: 64px; padding-bottom: 12px; }
+  .phone { position: relative; z-index: 2; width: 290px; padding: 10px; border-radius: 44px; background: var(--device); box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,.06) inset; }
+  .screen { position: relative; overflow: hidden; border-radius: 35px; background: var(--page); padding: 38px 14px 16px; display: grid; gap: 10px; text-align: left; }
+  .screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 86px; height: 22px; transform: translateX(-50%); border-radius: 999px; background: var(--device); }
+  .s-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+  .s-head b { color: var(--ink); font-size: 14px; }
+  .s-card { border-radius: 18px; border: 1px solid var(--edge); background: var(--surface); padding: 12px; box-shadow: var(--shadow-xs), var(--highlight); }
+  .net { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 92%, #000), #3A2E8C); color: #F2FBFC; border: 0; }
+  .net small { display: block; font-size: 11px; opacity: .8; }
+  .net .big { display: block; margin-top: 2px; font: 600 24px/1.1 var(--mono); letter-spacing: -.02em; }
+  .net .row { display: flex; justify-content: space-between; margin-top: 10px; font: 500 11px/1.2 var(--mono); }
+  .spark { display: block; width: 100%; height: 30px; margin-top: 8px; }
+  .draft-top { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--ink-3); }
+  .draft-top .src { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .draft-main { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
+  .draft-main b { font-size: 13px; }
+  .draft-main .num { font-size: 13.5px; font-weight: 600; }
+  .chips { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .chip { padding: 2px 8px; border-radius: 999px; background: var(--surface-2); font-size: 10px; color: var(--ink-2); }
+  .confirm { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 9px; padding: 6px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 600; }
+  .confirm svg { width: 12px; height: 12px; }
+  .bud-row { display: flex; justify-content: space-between; font-size: 11.5px; }
+  .bud-row .num { font-size: 11px; color: var(--ink-3); }
+  .meter { position: relative; height: 7px; margin-top: 7px; border-radius: 999px; background: var(--surface-3); overflow: visible; }
+  .meter i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--violet)); }
+  .meter u { position: absolute; top: -3px; width: 2px; height: 13px; border-radius: 2px; background: var(--ink); text-decoration: none; }
+  .bud-note { margin-top: 6px; font-size: 10px; color: var(--positive); }
 
-  /* Table of contents */
-  .toc-label, .toc-mobile summary { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
-  .toc-list { list-style: none; margin: 10px 0 0; padding: 0; }
-  .toc-list li { margin: 0; }
-  .toc-list a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 10px; color: var(--ink2); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
-  .toc-list a:hover { background: var(--bg3); color: var(--ink); }
-  .toc-list .n { min-width: 18px; color: var(--ink3); font-variant-numeric: tabular-nums; }
-  .toc-mobile { margin: 22px 0 0; padding: 2px 6px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
-  .toc-mobile summary { display: flex; align-items: center; justify-content: space-between; padding: 13px 10px; cursor: pointer; list-style: none; }
-  .toc-mobile summary::-webkit-details-marker { display: none; }
-  .toc-mobile summary svg { width: 18px; height: 18px; transition: transform .2s; }
-  .toc-mobile[open] summary svg { transform: rotate(180deg); }
-  .toc-mobile .toc-list { margin: 0 0 8px; }
+  .float { position: absolute; z-index: 3; display: none; width: 220px; padding: 14px; border-radius: 20px; border: 1px solid var(--edge); background: var(--raised); box-shadow: var(--shadow-md), var(--highlight); text-align: left; }
+  @media (min-width: 900px) { .float { display: block; } }
+  .float.left { left: calc(50% - 400px); top: 70px; transform: rotate(-3deg); }
+  .float.right { right: calc(50% - 400px); top: 200px; transform: rotate(3deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .float.left { animation: bob 7s ease-in-out infinite alternate; }
+    .float.right { animation: bob2 8s ease-in-out infinite alternate; }
+    @keyframes bob { to { transform: rotate(-2deg) translateY(-10px); } }
+    @keyframes bob2 { to { transform: rotate(2deg) translateY(10px); } }
+  }
+  .float .ttl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+  .float .ttl svg { width: 16px; height: 16px; color: var(--accent-text); }
+  .sms { margin-top: 10px; padding: 9px 11px; border-radius: 14px 14px 14px 4px; background: var(--surface-2); font: 11px/1.45 var(--mono); color: var(--ink-2); }
+  .sms mark { background: var(--accent-soft-2); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+  .ignored { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .ignored span { font-size: 10px; padding: 2px 7px; border-radius: 999px; border: 1px dashed var(--edge-strong); color: var(--ink-3); text-decoration: line-through; }
+  .due { display: grid; gap: 7px; margin-top: 10px; }
+  .due div { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding: 7px 9px; border-radius: 10px; background: var(--surface-2); }
+  .due .num { font-size: 11px; }
+  .due em { font-style: normal; font-size: 10px; color: var(--warn); }
+
+  /* Ticker */
+  .ticker { position: relative; overflow: hidden; padding: 26px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; width: max-content; gap: 12px; }
+  @media (prefers-reduced-motion: no-preference) { .track { animation: marquee 48s linear infinite; } .ticker:hover .track { animation-play-state: paused; } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .track span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink-2); font-size: 14px; white-space: nowrap; box-shadow: var(--shadow-xs); }
+  .track svg { width: 16px; height: 16px; color: var(--accent-text); }
 
   /* Sections */
-  section { scroll-margin-top: 24px; }
-  h2 { display: flex; align-items: flex-start; gap: 12px; font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.15; letter-spacing: -.005em; margin: 48px 0 14px; }
-  h2 .num { display: inline-grid; place-items: center; flex: none; min-width: 30px; height: 30px; margin-top: 2px; padding: 0 6px; border-radius: 10px; border: 1px solid var(--rose-line); background: var(--rose-soft); color: var(--rose); font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
-  h3 { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 650; line-height: 1.35; margin: 0 0 6px; }
-  h3 svg { width: 20px; height: 20px; color: var(--rose); }
-  p { margin: 0 0 14px; }
-  ul, ol { margin: 0 0 16px; padding-left: 22px; }
-  li { margin: 7px 0; }
-  li::marker { color: var(--rose); }
+  section { position: relative; scroll-margin-top: 72px; }
+  .section { padding: 88px 0; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .center .sub { text-align: center; }
 
-  /* Cards */
-  .card { margin: 14px 0; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg2); box-shadow: var(--shadow); }
-  .card > :last-child { margin-bottom: 0; }
-  .note { margin: 16px 0; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
-  .note > :last-child { margin-bottom: 0; }
-  .note.warn { border-color: var(--rose-line); background: var(--rose-soft); }
+  /* How SMS works */
+  .steps { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 48px; counter-reset: s; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { position: relative; padding: 24px; border-radius: 24px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); }
+  .step .n { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .1em; }
+  .step h3 { margin: 12px 0 8px; font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -.015em; line-height: 1.15; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .step .vis { margin-top: 18px; padding: 14px; border-radius: 16px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--surface-2) 70%, transparent); min-height: 112px; display: grid; align-content: center; gap: 8px; }
+  .shield { display: grid; place-items: center; }
+  .shield .ring { position: relative; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+  .shield .ring::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1px dashed var(--accent-soft-2); }
+  .shield svg { width: 30px; height: 30px; }
+  .keep { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+  .keep span { font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--edge); color: var(--ink-2); }
+  .keep span.on { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
 
-  /* Dark summary card, like the app's hero */
-  .hero { position: relative; overflow: hidden; margin: 26px 0 6px; padding: 22px 20px 12px; border-radius: 26px; border: 1px solid rgba(246,238,232,.07); background: linear-gradient(162deg, var(--hero-from), var(--hero-to)); color: var(--hero-ink); box-shadow: var(--shadow); }
-  .hero::before { content: ""; position: absolute; right: -100px; top: -140px; width: 320px; height: 320px; background: radial-gradient(circle, var(--hero-glow), transparent 70%); pointer-events: none; }
-  .hero::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--rg); opacity: .75; }
-  .hero-title { position: relative; display: block; margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
-  .checks { position: relative; list-style: none; margin: 0; padding: 0; }
-  .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; margin: 0; padding: 11px 0; border-top: 1px solid rgba(246,238,232,.09); }
-  .checks li:first-child { border-top: 0; }
-  .checks svg { width: 20px; height: 20px; margin-top: 3px; color: #E9B6A6; }
+  /* Feature bento */
+  .bento { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 48px; }
+  @media (min-width: 720px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .bento { grid-template-columns: repeat(6, 1fr); } .b-wide { grid-column: span 3; } .b-third { grid-column: span 2; } }
+  .card { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 22px; border-radius: 24px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--edge-strong); box-shadow: var(--shadow-md), var(--highlight); }
+  .card .vis { position: relative; display: grid; place-items: center; min-height: 136px; margin-bottom: 18px; padding: 16px; border-radius: 18px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+  .card .head { display: flex; align-items: flex-start; gap: 12px; }
+  .card .ico { width: 36px; height: 36px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); transition: transform .5s var(--ease); }
+  .card:hover .ico { transform: scale(1.1) rotate(-4deg); }
+  .card .ico svg { width: 18px; height: 18px; }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .card p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
 
-  /* Lists with icons */
-  .icon-list { list-style: none; display: grid; gap: 10px; margin: 10px 0 18px; padding: 0; }
-  .icon-list li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; margin: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
-  .icon-list li > div { padding-top: 6px; }
-  .ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--rose-soft); color: var(--rose); }
-  .ico svg { width: 20px; height: 20px; }
-  .ico.neg { background: var(--neg-soft); color: var(--neg); }
-  .ico.info { background: var(--info-soft); color: var(--info); }
+  .mini-bars { display: flex; align-items: flex-end; gap: 7px; height: 96px; width: 100%; max-width: 260px; }
+  .mini-bars i { flex: 1; border-radius: 6px 6px 3px 3px; background: var(--accent-soft-2); }
+  .mini-bars i.hi { background: linear-gradient(180deg, var(--accent), var(--violet)); }
+  .assets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; max-width: 300px; }
+  .assets span { display: flex; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--edge); background: var(--surface); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .assets i { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+  .emi { width: 100%; max-width: 280px; }
+  .emi .bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; }
+  .emi .bar b { background: var(--accent); }
+  .emi .bar s { background: var(--orange); opacity: .8; text-decoration: none; }
+  .emi .leg { display: flex; justify-content: space-between; margin-top: 8px; font: 500 11px/1.3 var(--mono); color: var(--ink-2); }
+  .emi .leg span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; background: var(--accent); }
+  .emi .leg span + span::before { background: var(--orange); }
+  .people { display: grid; gap: 8px; width: 100%; max-width: 260px; }
+  .people div { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); font-size: 12px; }
+  .people .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600; }
+  .people .num { margin-left: auto; font-size: 11.5px; font-weight: 600; }
+  .pos { color: var(--positive); } .neg { color: var(--negative); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; max-width: 230px; }
+  .cal i { aspect-ratio: 1; border-radius: 6px; background: var(--surface-3); }
+  .cal i.l1 { background: var(--accent-soft-2); } .cal i.l2 { background: color-mix(in srgb, var(--accent) 55%, transparent); } .cal i.l3 { background: var(--accent); }
+  .cal i.due { box-shadow: inset 0 0 0 2px var(--orange); }
+  .vault { display: grid; gap: 8px; width: 100%; max-width: 250px; }
+  .vault div { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); font-size: 12px; }
+  .vault svg { width: 15px; height: 15px; color: var(--accent-text); }
+  .vault small { margin-left: auto; font-size: 10.5px; }
+  .bubble { position: relative; width: 100%; max-width: 230px; height: 104px; }
+  .bubble .b { position: absolute; right: 18px; top: 10px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-md); }
+  .bubble .b svg { width: 20px; height: 20px; }
+  .bubble .w { position: absolute; left: 0; bottom: 0; width: 130px; padding: 10px; border-radius: 16px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .bubble .w small { display: block; font-size: 10px; color: var(--ink-3); }
+  .bubble .w b { font: 600 15px/1.3 var(--mono); }
+  .lock { display: grid; place-items: center; gap: 10px; }
+  .dots { display: flex; gap: 9px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink-3); }
+  .dots i.f { background: var(--ink); border-color: var(--ink); }
+  .fp { width: 40px; height: 40px; color: var(--accent-text); }
 
-  /* Data table — becomes cards on phones */
-  .table-card { margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg2); overflow: hidden; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
-  th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  thead th { background: var(--bg3); color: var(--ink2); font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
-  tbody tr:last-child td { border-bottom: 0; }
-  td:first-child { width: 27%; font-weight: 600; }
-  td:last-child { width: 25%; color: var(--ink2); }
-  @media (max-width: 680px) {
-    .table-card { border: 0; border-radius: 0; background: transparent; overflow: visible; }
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    table, tbody, tr, td { display: block; width: auto !important; }
-    tr { margin: 0 0 10px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
-    td { padding: 0; border: 0; }
-    td:first-child { margin-bottom: 10px; font-size: 16px; }
-    td + td { margin-top: 10px; }
-    td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--ink3); font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
-  }
+  /* Promises */
+  .promises { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 48px; }
+  @media (min-width: 760px) { .promises { grid-template-columns: repeat(6, 1fr); } .p-big { grid-column: span 4; } .p-sm { grid-column: span 2; } .p-third { grid-column: span 2; } }
+  .promise { display: flex; flex-direction: column; padding: 26px; border-radius: 24px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .promise:hover { transform: translateY(-4px); box-shadow: var(--shadow-md), var(--highlight); }
+  .promise .ico { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+  .promise .ico svg { width: 21px; height: 21px; }
+  .promise h3 { margin: 20px 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .promise p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .promise .foot { margin-top: auto; padding-top: 22px; }
+  .fake-input { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px dashed var(--edge-strong); color: var(--ink-3); font-size: 14px; text-decoration: line-through; text-decoration-color: var(--negative); text-decoration-thickness: 2px; }
+  .zero { font: 600 40px/1 var(--mono); letter-spacing: -.03em; }
+  .zero small { font: 500 15px var(--sans); color: var(--ink-3); letter-spacing: 0; }
+  .code { display: block; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font: 12px/1.6 var(--mono); color: var(--ink-2); }
+  .code b { color: var(--accent-text); font-weight: 500; }
 
-  /* Numbered steps */
-  .steps { list-style: none; margin: 4px 0 6px; padding: 0; counter-reset: step; }
-  .steps li { position: relative; margin: 0; padding: 3px 0 18px 48px; counter-increment: step; }
-  .steps li:last-child { padding-bottom: 4px; }
-  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rg); color: #2A171B; font-size: 14px; font-weight: 700; }
-  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 36px; bottom: 4px; width: 1px; background: var(--line2); }
-  .done { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 11px 14px; border-radius: 14px; background: var(--pos-soft); color: var(--pos); font-weight: 600; }
-  .done svg { width: 20px; height: 20px; }
+  /* Premium */
+  .plans { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 48px; align-items: stretch; }
+  @media (min-width: 860px) { .plans { grid-template-columns: 1fr 1fr; } }
+  .plan { display: flex; flex-direction: column; padding: 28px; border-radius: 28px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); }
+  .plan.pro { border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), var(--edge) 40%, var(--edge) 60%, var(--violet)) border-box; box-shadow: var(--shadow-md), var(--highlight); }
+  .plan .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 30px; letter-spacing: -.02em; }
+  .plan .tag { font: 500 11.5px/1 var(--mono); padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+  .plan.pro .tag { background: var(--accent-soft); color: var(--accent-text); }
+  .plan > p { margin: 10px 0 0; color: var(--ink-2); }
+  .list { list-style: none; margin: 22px 0 0; padding: 22px 0 0; border-top: 1px solid var(--hairline); display: grid; gap: 11px; }
+  .list li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; }
+  .list svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent-text); }
+  .plan .note { margin-top: auto; padding-top: 22px; font-size: 13.5px; color: var(--ink-3); }
 
-  /* Footer */
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font-size: 14px; text-decoration: none; }
-  .pill:hover { color: var(--rose); border-color: var(--rose-line); }
-  .pill svg { width: 16px; height: 16px; color: var(--rose); }
-  .to-top { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); text-decoration: none; }
-  .to-top:hover { color: var(--rose); }
-  .to-top svg { width: 16px; height: 16px; }
-  .byline { width: 100%; margin: 6px 0 0; color: var(--ink3); font-size: 13px; }
+  /* Help & legal */
+  .legal { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
+  @media (min-width: 720px) { .legal { grid-template-columns: repeat(2, 1fr); } }
+  .lcard { display: grid; grid-template-columns: 44px 1fr 18px; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 20px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-xs), var(--highlight); transition: border-color .2s, transform .3s var(--ease); }
+  .lcard:hover { border-color: var(--edge-strong); transform: translateY(-2px); }
+  .lcard .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
+  .lcard .ico svg { width: 20px; height: 20px; }
+  .lcard strong { display: block; font-size: 16px; font-weight: 600; }
+  .lcard span.s { display: block; color: var(--ink-2); font-size: 14px; }
+  .lcard .chev { width: 18px; height: 18px; color: var(--ink-3); }
 
-  /* Home page */
-  .home { max-width: 560px; margin: 0 auto; padding: 64px 16px 56px; text-align: center; }
-  .home-icon { display: block; width: 92px; height: 92px; margin: 0 auto 22px; border-radius: 24px; box-shadow: 0 14px 36px -8px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06); }
-  .home h1 { margin: 0 0 10px; font-size: clamp(46px, 12vw, 62px); }
-  .lede { margin: 0 auto 34px; max-width: 30ch; color: var(--ink2); font-size: 17.5px; line-height: 1.5; }
-  .links { display: grid; gap: 12px; text-align: left; }
-  .link-card { display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 14px; padding: 16px 16px 16px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg2); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); }
-  .link-card .ico { width: 44px; height: 44px; border-radius: 14px; }
-  .link-card .ico svg { width: 22px; height: 22px; }
-  .link-card strong { display: block; font-size: 16.5px; }
-  .link-card .sub { display: block; margin-top: 1px; color: var(--ink2); font-size: 14px; line-height: 1.4; }
-  .link-card .chev { width: 20px; height: 20px; color: var(--ink3); }
-  .link-card:hover { border-color: var(--rose-line); }
-  .link-card:hover .chev { color: var(--rose); }
+  /* Finale */
+  .finale { position: relative; isolation: isolate; overflow: hidden; padding: 80px 24px; border-radius: 32px; text-align: center; border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), var(--edge) 40%, var(--edge) 60%, var(--violet)) border-box; box-shadow: var(--shadow-lg); }
+  @media (min-width: 720px) { .finale { padding: 104px 48px; } }
+  .finale .orb2 { position: absolute; left: 50%; bottom: -220px; width: 36rem; height: 36rem; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, var(--glow-b), transparent); filter: blur(40px); z-index: -1; }
+  .finale h2 { margin: 18px auto 0; max-width: 13em; font-size: clamp(36px, 6vw, 72px); }
+  .finale .sub { margin: 20px auto 0; text-align: center; }
+  .finale .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+
+  footer { padding: 40px 0 48px; }
+  .fwrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; padding-top: 26px; border-top: 1px solid var(--hairline); color: var(--ink-3); font-size: 14px; }
+  .fwrap nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .fwrap a { color: var(--ink-2); text-decoration: none; }
+  .fwrap a:hover { color: var(--ink); }
+
   @media (prefers-reduced-motion: no-preference) {
-    .link-card { transition: transform .18s ease, border-color .18s ease; }
-    .link-card:hover { transform: translateY(-2px); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
   }
-  .contact { display: inline-flex; align-items: center; gap: 10px; margin: 30px 0 0; color: var(--ink2); font-size: 15px; }
-  .contact svg { width: 18px; height: 18px; color: var(--rose); }
-
-  @media print {
-    body::before, .skip, .toc-side, .toc-mobile, .chip-link, .pills, .to-top { display: none !important; }
-    body { background: #fff; color: #000; font-size: 11.5pt; }
-    .hero { background: none; color: #000; border: 1px solid #bbb; box-shadow: none; }
-    .hero::before, .hero::after { display: none; }
-    .checks svg { color: #000; }
-    .checks li { border-color: #ddd; }
-    .card, .note, .icon-list li, .table-card, tr { box-shadow: none; break-inside: avoid; }
-    a { color: #000; }
-  }
-
 </style>
 </head>
 <body>
-<main class="home">
-  <img class="home-icon" src="app-icon.png" width="92" height="92" alt="">
-  <h1>Trackforce</h1>
-  <p class="lede">Your money, tracked on your phone — by AlphaDays.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav class="links" aria-label="Legal">
-    <a class="link-card" href="privacy.html">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <span><strong>Privacy Policy</strong><span class="sub">What stays on your phone, and what leaves it</span></span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-    <a class="link-card" href="terms.html">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-      <span><strong>Terms of Service</strong><span class="sub">Using Trackforce and Premium</span></span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-    <a class="link-card" href="delete-account.html">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6 1.1 0 2.2.2 3.1.6"/><path d="M16 16l5 5M21 16l-5 5"/></svg></span>
-      <span><strong>Delete your account</strong><span class="sub">In the app, or by email</span></span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+    <symbol id="i-user-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6 1.1 0 2.2.2 3.1.6M16 16l5 5M21 16l-5 5"/></g></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.3 1.9-2.6 3.1M6.3 7.6C4.6 8.8 3.3 10.5 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9h9Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></g></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 2 4.5 4.5"/></g></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17.8 19.2 16 11l3.5-3.5c1.5-1.5 2-3.5 1.5-4.5-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+    <symbol id="i-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g></symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3a9 9 0 0 1-1.5 5M8 9.5a4 4 0 0 1 8 0V14a13 13 0 0 1-.7 4.2M5.3 7.5a8 8 0 0 1 13.4 0M5 12v1a11 11 0 0 1-.8 4M19 11.5v2.5a17 17 0 0 1-.4 3.5"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4.5 4.5 0 0 1-.5 10H7ZM12 11v5M9.5 13.5 12 11l2.5 2.5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 19.5h.01"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 2.3a1.2 1.2 0 0 0-.6 1.05v17.3a1.2 1.2 0 0 0 .6 1.05l9.8-9.7-9.8-9.7Zm11.3 8.2 2.9-2.9L7.1 1.1l8.8 9.4Zm0 3-8.8 9.4 11.7-6.5-2.9-2.9Zm4.5-3.9-2.4-1.3-3.1 3.2 3.1 3.1 2.4-1.3c1-.6 1-2.2 0-2.8Z"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><rect x="3.5" y="13" width="4" height="7.5" rx="1.4" fill="#fff" fill-opacity=".7"/><rect x="10" y="8.5" width="4" height="12" rx="1.4" fill="#fff" fill-opacity=".85"/><rect x="16.5" y="3.5" width="4" height="17" rx="1.4" fill="#fff"/></symbol>
+  </defs>
+</svg>
 
-  <p class="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Contact: <a href="mailto:thealphadays@gmail.com">thealphadays@gmail.com</a></span></p>
+<div class="nav-wrap" id="nav">
+  <header class="container nav">
+    <a class="logo" href="./" aria-label="Trackforce home"><span class="mark" aria-hidden="true"><svg><use href="#i-bars"/></svg></span>Trackforce</a>
+    <nav class="links" aria-label="Main">
+      <a class="hide" href="#features">Features</a>
+      <a class="hide" href="#premium">Premium</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="pill-link" href="../"><svg aria-hidden="true"><use href="#i-back"/></svg>All apps</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="atmos" aria-hidden="true"><div class="ambient"></div><div class="grid-bg"></div><div class="grain"></div><div class="orb"></div></div>
+    <div class="container hero-inner">
+      <span class="badge fade"><span class="pulse" aria-hidden="true"></span>Coming soon to Google Play · Android</span>
+      <h1 id="hero-title" class="display fade" style="animation-delay:80ms">Your money, tracked on your phone, <span class="grad">shared with no one.</span></h1>
+      <p class="sub fade" style="animation-delay:160ms">Trackforce keeps every rupee on your phone: bank SMS turned into drafts, budgets, investments, loans and shared bills. Encrypted on your device, with no account needed and nothing to sell.</p>
+      <div class="actions fade" style="animation-delay:240ms">
+        <span class="btn btn-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play"/></svg>Store link coming soon</span>
+        <a class="btn btn-primary" href="#features">See what it does<svg class="go" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+      <ul class="trust fade" style="animation-delay:320ms">
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Encrypted on your phone</li>
+        <li><svg aria-hidden="true"><use href="#i-user-x"/></svg>No account needed</li>
+        <li><svg aria-hidden="true"><use href="#i-eye-off"/></svg>No ads, no trackers</li>
+      </ul>
+
+      <div class="stage fade" style="animation-delay:400ms" aria-hidden="true">
+        <div class="float left">
+          <div class="ttl"><svg><use href="#i-msg"/></svg>Bank SMS, read on your phone</div>
+          <div class="sms">Rs.<mark>450.00</mark> debited from A/c XX21 at <mark>CORNER CAFE</mark> on 09-Dec. Avl bal Rs.48,210</div>
+          <div class="ignored"><span>OTP</span><span>Promo</span><span>Personal</span></div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="s-head"><b>December</b><span class="num">09 Dec</span></div>
+            <div class="s-card net">
+              <small>Net worth</small>
+              <span class="big">₹8,42,350</span>
+              <svg class="spark" viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M0 24 L20 22 L40 23 L60 18 L80 19 L100 14 L120 15 L140 10 L160 11 L180 6 L200 4" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 24 L20 22 L40 23 L60 18 L80 19 L100 14 L120 15 L140 10 L160 11 L180 6 L200 4 V30 H0Z" fill="rgba(255,255,255,.12)"/></svg>
+              <div class="row"><span>In ₹62,000</span><span>Out ₹31,480</span></div>
+            </div>
+            <div class="s-card">
+              <div class="draft-top"><span class="src">Bank SMS</span>Draft · just now</div>
+              <div class="draft-main"><b>Corner Cafe</b><span class="num">−₹450</span></div>
+              <div class="chips"><span class="chip">Food &amp; drink</span><span class="chip">HDFC ••21</span></div>
+              <div class="confirm"><svg><use href="#i-check"/></svg>Confirm</div>
+            </div>
+            <div class="s-card">
+              <div class="bud-row"><span>Groceries budget</span><span class="num">₹5,840 / ₹9,000</span></div>
+              <div class="meter"><i style="width:65%"></i><u style="left:72%"></u></div>
+              <div class="bud-note">On pace · ₹630 under a usual month</div>
+            </div>
+          </div>
+        </div>
+        <div class="float right">
+          <div class="ttl"><svg><use href="#i-bell"/></svg>Coming up</div>
+          <div class="due">
+            <div><span>Rent</span><span class="num">₹18,000</span></div>
+            <div><span>Car EMI</span><span><em>in 3 days</em> <span class="num">₹9,240</span></span></div>
+            <div><span>SIP · Index fund</span><span class="num">₹5,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-label="What the app does">
+    <div class="track">
+      <span><svg aria-hidden="true"><use href="#i-msg"/></svg>Bank SMS → drafts</span>
+      <span><svg aria-hidden="true"><use href="#i-pie"/></svg>Budgets with pace</span>
+      <span><svg aria-hidden="true"><use href="#i-trend"/></svg>FD · RD · gold · funds · stocks · PPF</span>
+      <span><svg aria-hidden="true"><use href="#i-bank"/></svg>EMIs, principal and interest</span>
+      <span><svg aria-hidden="true"><use href="#i-users"/></svg>Money with people</span>
+      <span><svg aria-hidden="true"><use href="#i-repeat"/></svg>Rules that wait for the SMS</span>
+      <span><svg aria-hidden="true"><use href="#i-plane"/></svg>Trips and tags</span>
+      <span><svg aria-hidden="true"><use href="#i-cal"/></svg>A money calendar</span>
+      <span><svg aria-hidden="true"><use href="#i-file"/></svg>An encrypted document vault</span>
+      <span><svg aria-hidden="true"><use href="#i-bubble"/></svg>A bubble and a widget</span>
+      <span><svg aria-hidden="true"><use href="#i-finger"/></svg>PIN and fingerprint lock</span>
+      <span aria-hidden="true"><svg><use href="#i-msg"/></svg>Bank SMS → drafts</span>
+      <span aria-hidden="true"><svg><use href="#i-pie"/></svg>Budgets with pace</span>
+      <span aria-hidden="true"><svg><use href="#i-trend"/></svg>FD · RD · gold · funds · stocks · PPF</span>
+      <span aria-hidden="true"><svg><use href="#i-bank"/></svg>EMIs, principal and interest</span>
+      <span aria-hidden="true"><svg><use href="#i-users"/></svg>Money with people</span>
+      <span aria-hidden="true"><svg><use href="#i-repeat"/></svg>Rules that wait for the SMS</span>
+      <span aria-hidden="true"><svg><use href="#i-plane"/></svg>Trips and tags</span>
+      <span aria-hidden="true"><svg><use href="#i-cal"/></svg>A money calendar</span>
+      <span aria-hidden="true"><svg><use href="#i-file"/></svg>An encrypted document vault</span>
+      <span aria-hidden="true"><svg><use href="#i-bubble"/></svg>A bubble and a widget</span>
+      <span aria-hidden="true"><svg><use href="#i-finger"/></svg>PIN and fingerprint lock</span>
+    </div>
+  </div>
+
+  <!-- How SMS works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="display h2">From bank message to <span class="grad">entry</span>, on your phone.</h2>
+        <p class="sub">Trackforce reads bank and card SMS, or payment-app notifications if you prefer, and turns them into drafts you confirm. The text is understood on your phone and never sent anywhere.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="n">01</span>
+          <h3>A bank SMS arrives</h3>
+          <p>Only messages from banks and payment services are used.</p>
+          <div class="vis">
+            <div class="sms" style="margin:0">Rs.<mark>1,200</mark> spent on Card XX08 at <mark>FUELSTOP</mark></div>
+            <div class="ignored" style="justify-content:center"><span>OTP</span><span>Promotions</span><span>Personal</span></div>
+          </div>
+        </article>
+        <article class="step reveal">
+          <span class="n">02</span>
+          <h3>It's read on your phone</h3>
+          <p>Nothing about the message leaves the device. New bank formats arrive as rule updates, a download only.</p>
+          <div class="vis shield"><div class="ring"><svg><use href="#i-phone"/></svg></div></div>
+        </article>
+        <article class="step reveal">
+          <span class="n">03</span>
+          <h3>A draft you confirm</h3>
+          <p>Amount, payee, account and category are filled in. You choose how long the original text is kept.</p>
+          <div class="vis">
+            <div class="keep"><span>None</span><span class="on">30 days</span><span>90 days</span><span>365 days</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="feat-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Everything it keeps</p>
+        <h2 id="feat-title" class="display h2">All your money, <span class="grad">in one place.</span></h2>
+        <p class="sub">Accounts, entries, budgets, goals, investments, loans, people and the receipts that go with them.</p>
+      </div>
+      <div class="bento">
+        <article class="card b-wide reveal">
+          <div class="vis"><div class="mini-bars" aria-hidden="true"><i style="height:42%"></i><i style="height:58%"></i><i style="height:36%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:64%"></i><i class="hi" style="height:88%"></i></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-pie"/></svg></span><div><h3>Budgets with pace</h3><p>See whether a budget is ahead or behind where a usual month would be by today, with reminders before you go over.</p></div></div>
+        </article>
+        <article class="card b-wide reveal">
+          <div class="vis"><div class="assets" aria-hidden="true"><span><i style="background:var(--blue)"></i>FD</span><span><i style="background:var(--orange)"></i>RD</span><span><i style="background:var(--amber)"></i>Gold</span><span><i style="background:var(--green-c)"></i>Funds</span><span><i style="background:var(--violet)"></i>Stocks</span><span><i style="background:var(--pink)"></i>PPF</span></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><div><h3>Investments and net worth</h3><p>Fixed and recurring deposits, gold, mutual funds, stocks and PPF, all adding up to one net worth.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="emi" aria-hidden="true"><div class="bar"><b style="width:62%"></b><s style="width:38%"></s></div><div class="leg"><span>Principal</span><span>Interest</span></div></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><div><h3>Loans and EMIs</h3><p>Each EMI split into principal and interest, so you see what's really left.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="people" aria-hidden="true"><div><span class="av" style="background:var(--blue)">A</span>Aman<span class="num pos">+₹1,250</span></div><div><span class="av" style="background:var(--pink)">P</span>Priya<span class="num neg">−₹600</span></div></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Money with people</h3><p>Shared bills and who owes whom, settled when you're ready.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="cal" aria-hidden="true"><i></i><i class="l1"></i><i></i><i class="l2"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l1"></i><i></i><i class="l2 due"></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="due"></i><i class="l2"></i></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><div><h3>A money calendar</h3><p>Bills, recurring rules and due dates, with reminders made on your phone.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="vault" aria-hidden="true"><div><svg><use href="#i-file"/></svg>Laptop warranty<small style="color:var(--warn)">105 days</small></div><div><svg><use href="#i-file"/></svg>Car insurance<small style="color:var(--ink-3)">Linked</small></div></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>Document vault</h3><p>Receipts and documents attached to entries, kept encrypted on your phone.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="bubble" aria-hidden="true"><div class="b"><svg><use href="#i-bubble"/></svg></div><div class="w"><small>Today's spend</small><b>₹1,650</b></div></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span><div><h3>Bubble and widget</h3><p>A floating bubble for quick entries, and a home-screen widget.</p></div></div>
+        </article>
+        <article class="card b-third reveal">
+          <div class="vis"><div class="lock" aria-hidden="true"><svg class="fp"><use href="#i-finger"/></svg><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>PIN and fingerprint lock</h3><p>Lock the app with a PIN or your fingerprint, handled by Android.</p></div></div>
+        </article>
+      </div>
+
+      <div class="bento" style="margin-top:16px">
+        <article class="card b-third reveal" style="padding:20px">
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-repeat"/></svg></span><div><h3>Rules that wait for the SMS</h3><p>Recurring payments matched to the bank message when it lands.</p></div></div>
+        </article>
+        <article class="card b-third reveal" style="padding:20px">
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span><div><h3>Connect another phone</h3><p>Share what you choose, directly between two phones on your local network.</p></div></div>
+        </article>
+        <article class="card b-third reveal" style="padding:20px">
+          <div class="head"><span class="ico"><svg aria-hidden="true"><use href="#i-export"/></svg></span><div><h3>Export and back up</h3><p>CSV exports and backup files you save wherever you like.</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promises -->
+  <section class="section" id="promises" aria-labelledby="prom-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">The promises</p>
+        <h2 id="prom-title" class="display h2">Private by <span class="grad">design.</span></h2>
+        <p class="sub">Not settings to hunt for. This is how Trackforce is built.</p>
+      </div>
+      <div class="promises">
+        <article class="promise p-big reveal">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-user-x"/></svg></span>
+          <h3>No account needed</h3>
+          <p>You don't need an account to use Trackforce. Signing in with Google is optional, and there's no password to leak.</p>
+          <div class="foot"><div class="fake-input" aria-hidden="true">Email address</div></div>
+        </article>
+        <article class="promise p-sm reveal">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-eye-off"/></svg></span>
+          <h3>No ads or trackers</h3>
+          <p>No advertising, analytics or tracking tools. Crash reports stay off unless you turn them on.</p>
+          <div class="foot"><span class="zero">0 <small>trackers</small></span></div>
+        </article>
+        <article class="promise p-third reveal">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h3>Encrypted on your phone</h3>
+          <p>Everything you enter lives in an encrypted database on your device. We don't receive it.</p>
+        </article>
+        <article class="promise p-third reveal">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-msg"/></svg></span>
+          <h3>SMS never leaves</h3>
+          <p>Bank messages are read and understood on your phone. Their text is never sent to us or anyone else.</p>
+        </article>
+        <article class="promise p-third reveal">
+          <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3>Can't move money</h3>
+          <p>Trackforce never asks for your bank login, card number or UPI PIN. It only keeps track.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium -->
+  <section class="section" id="premium" aria-labelledby="prem-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Free and Premium</p>
+        <h2 id="prem-title" class="display h2">Free to use. <span class="grad">Premium</span> when you want more.</h2>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="top"><h3>Trackforce</h3><span class="tag">Free</span></div>
+          <p>Everything you need to track your money, kept on your phone.</p>
+          <ul class="list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bank SMS and notification capture</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Accounts, budgets, goals and reminders</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Investments, loans and money with people</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>App lock, CSV export and backup files</li>
+          </ul>
+        </article>
+        <article class="plan pro reveal">
+          <div class="top"><h3>Premium</h3><span class="tag">Monthly · Yearly · Lifetime</span></div>
+          <p>Paid features on top, through Google Play. Which ones are included is shown in the app before you buy.</p>
+          <ul class="list">
+            <li><svg aria-hidden="true"><use href="#i-cloud"/></svg>Encrypted cloud backup, once a month (AES-256-GCM, encrypted on your phone first)</li>
+            <li><svg aria-hidden="true"><use href="#i-coin"/></svg>Live gold and silver prices for your holdings</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Restore your data on a new phone</li>
+          </ul>
+          <p class="note">Payment is handled by Google Play. Cancel any time in Play Store → Payments &amp; subscriptions. See the <a href="terms.html">terms</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help & legal -->
+  <section class="section" id="help" aria-labelledby="help-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Help and legal</p>
+        <h2 id="help-title" class="display h2">Clear policies, plain words.</h2>
+      </div>
+      <nav class="legal" aria-label="Legal">
+        <a class="lcard reveal" href="privacy.html"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Privacy Policy</strong><span class="s">What stays on your phone, and what leaves it</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="lcard reveal" href="terms.html"><span class="ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><strong>Terms of Service</strong><span class="s">Using Trackforce and Premium</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="lcard reveal" href="delete-account.html"><span class="ico"><svg aria-hidden="true"><use href="#i-trash"/></svg></span><span><strong>Delete your account</strong><span class="s">In the app, or by email</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="lcard reveal" href="mailto:thealphadays@gmail.com?subject=Trackforce"><span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Contact</strong><span class="s">thealphadays@gmail.com</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Finale -->
+  <section class="section" aria-labelledby="fin-title" style="padding-top:16px">
+    <div class="container">
+      <div class="finale reveal">
+        <div class="atmos" aria-hidden="true" style="border-radius:32px"><div class="ambient"></div><div class="grid-bg"></div><div class="grain"></div></div>
+        <div class="orb2" aria-hidden="true"></div>
+        <p class="eyebrow">Your turn</p>
+        <h2 id="fin-title" class="display">Know where every rupee <span class="grad">goes.</span></h2>
+        <p class="sub">Trackforce is coming soon to Google Play. Until then, read how it handles your data, or write with questions.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="privacy.html">Read the privacy policy<svg class="go" aria-hidden="true"><use href="#i-right"/></svg></a>
+          <a class="btn btn-outline" href="mailto:thealphadays@gmail.com?subject=Trackforce"><svg aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="container">
+  <div class="fwrap">
+    <span class="logo" style="font-size:14px"><span class="mark" aria-hidden="true" style="width:24px;height:24px;border-radius:7px"><svg style="width:15px;height:15px"><use href="#i-bars"/></svg></span>Trackforce · by <a href="../" style="margin-left:4px">AlphaDays</a></span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="delete-account.html">Delete account</a>
+      <a href="mailto:thealphadays@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 </body>
 </html>
