@@ -295,6 +295,43 @@
   .list svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent-text); }
   .plan .note { margin-top: auto; padding-top: 22px; font-size: 13.5px; color: var(--ink-3); }
 
+  /* Pricing */
+  .prices { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 48px; align-items: stretch; }
+  @media (min-width: 860px) { .prices { grid-template-columns: repeat(3, 1fr); } }
+  .price { position: relative; display: flex; flex-direction: column; padding: 28px 24px; border-radius: 28px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .price:hover { transform: translateY(-4px); box-shadow: var(--shadow-md), var(--highlight); }
+  .price.best { border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), var(--edge) 40%, var(--edge) 60%, var(--violet)) border-box; box-shadow: var(--shadow-md), var(--highlight); }
+  @media (min-width: 860px) { .price.best { transform: translateY(-10px); } .price.best:hover { transform: translateY(-14px); } }
+  .ribbon { position: absolute; top: -12px; left: 24px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(100deg, var(--accent), #4A3AA7); color: #fff; font: 600 11.5px/1 var(--mono); letter-spacing: .04em; box-shadow: 0 6px 16px -6px var(--accent); }
+  .price h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 26px; letter-spacing: -.02em; }
+  .amt { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0; }
+  .amt .num { font-size: 44px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .amt small { color: var(--ink-3); font-size: 14.5px; }
+  .psub { margin: 8px 0 0; color: var(--accent-text); font-size: 14px; font-weight: 500; }
+  .mini { list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 1px solid var(--hairline); display: grid; gap: 9px; }
+  .mini li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+  .mini svg { width: 16px; height: 16px; margin-top: 3px; color: var(--accent-text); }
+
+  .compare { margin-top: 28px; border-radius: 24px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--shadow-sm), var(--highlight); overflow-x: auto; }
+  .compare table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 15px; }
+  .compare th, .compare td { padding: 14px 18px; border-bottom: 1px solid var(--hairline); text-align: center; vertical-align: middle; }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare thead th { font: 600 11.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); }
+  .compare th[scope="row"], .compare thead th:first-child { text-align: left; font-weight: 500; color: var(--ink); }
+  .compare thead th:first-child { color: var(--ink-3); font-weight: 600; }
+  .compare th[scope="row"] small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .compare .pro-col { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .compare thead .pro-col { color: var(--accent-text); }
+  .compare svg.yes { width: 18px; height: 18px; color: var(--accent-text); vertical-align: middle; }
+  .compare .no { color: var(--ink-3); }
+  .compare .lim { font-size: 13.5px; color: var(--ink-2); }
+  .compare strong { font-size: 14px; color: var(--accent-text); }
+
+  .fine { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+  @media (min-width: 860px) { .fine { grid-template-columns: 1fr 1fr; gap: 12px 28px; } }
+  .fine li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 13.5px; color: var(--ink-3); line-height: 1.55; }
+  .fine svg { width: 16px; height: 16px; margin-top: 2px; color: var(--ink-3); }
+
   /* Help & legal */
   .legal { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
   @media (min-width: 720px) { .legal { grid-template-columns: repeat(2, 1fr); } }
@@ -600,29 +637,66 @@
       <div class="center reveal">
         <p class="eyebrow">Free and Premium</p>
         <h2 id="prem-title" class="display h2">Free to use. <span class="grad">Premium</span> when you want more.</h2>
+        <p class="sub">Trackforce is free to download, with SMS capture, budgets and investments included. Premium keeps your data safe on every phone and adds a few extras.</p>
       </div>
-      <div class="plans">
-        <article class="plan reveal">
-          <div class="top"><h3>Trackforce</h3><span class="tag">Free</span></div>
-          <p>Everything you need to track your money, kept on your phone.</p>
-          <ul class="list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bank SMS and notification capture</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Accounts, budgets, goals and reminders</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Investments, loans and money with people</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>App lock, CSV export and backup files</li>
+
+      <div class="prices">
+        <article class="price reveal">
+          <h3>Monthly</h3>
+          <p class="amt"><span class="num">₹99</span><small>/ month</small></p>
+          <p class="psub">Cancel anytime</p>
+          <ul class="mini">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All Premium features</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Renews every month</li>
           </ul>
         </article>
-        <article class="plan pro reveal">
-          <div class="top"><h3>Premium</h3><span class="tag">Monthly · Yearly · Lifetime</span></div>
-          <p>Paid features on top, through Google Play. Which ones are included is shown in the app before you buy.</p>
-          <ul class="list">
-            <li><svg aria-hidden="true"><use href="#i-cloud"/></svg>Encrypted cloud backup, once a month (AES-256-GCM, encrypted on your phone first)</li>
-            <li><svg aria-hidden="true"><use href="#i-coin"/></svg>Live gold and silver prices for your holdings</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Restore your data on a new phone</li>
+        <article class="price best reveal">
+          <span class="ribbon">Best value</span>
+          <h3>Yearly</h3>
+          <p class="amt"><span class="num">₹799</span><small>/ year</small></p>
+          <p class="psub">About <span class="num">₹67</span> a month · save 33%</p>
+          <ul class="mini">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All Premium features</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free trial before you pay</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Billed once a year</li>
           </ul>
-          <p class="note">Payment is handled by Google Play. Cancel any time in Play Store → Payments &amp; subscriptions. See the <a href="terms.html">terms</a>.</p>
+        </article>
+        <article class="price reveal">
+          <h3>Lifetime</h3>
+          <p class="amt"><span class="num">₹4,500</span><small>once</small></p>
+          <p class="psub">Pay once, keep it</p>
+          <ul class="mini">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>All Premium features</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>One payment, no renewal</li>
+          </ul>
         </article>
       </div>
+
+      <div class="compare reveal" role="region" aria-label="Free and Premium compared">
+        <table>
+          <thead>
+            <tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col" class="pro-col">Premium</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bank SMS and notification capture</th><td><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Captured payments to review</th><td><span class="lim">Latest 5</span></td><td class="pro-col"><strong>Every one</strong></td></tr>
+            <tr><th scope="row">Accounts, budgets, goals and reminders</th><td><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Investments, loans and money with people</th><td><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Widgets, app lock, CSV export and backup files</th><td><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Encrypted monthly cloud backup<small>AES-256-GCM, encrypted on your phone first; restore on a new phone</small></th><td><span class="no" aria-label="Not included">—</span></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Live gold and silver prices<small>Your holdings updated at India's rate</small></th><td><span class="no" aria-label="Not included">—</span></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">PDF statements for tax time</th><td><span class="no" aria-label="Not included">—</span></td><td class="pro-col"><svg class="yes" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="fine reveal">
+        <li><svg aria-hidden="true"><use href="#i-play"/></svg>Bought and managed in Google Play. Trackforce never sees your card or UPI details.</li>
+        <li><svg aria-hidden="true"><use href="#i-repeat"/></svg>Monthly and yearly renew unless cancelled at least 24 hours before. Cancel in Play Store → Payments &amp; subscriptions.</li>
+        <li><svg aria-hidden="true"><use href="#i-cal"/></svg>The free trial and its length are shown in the app before you start. Cancel before it ends and you won't be charged.</li>
+        <li><svg aria-hidden="true"><use href="#i-coin"/></svg>Prices shown are for India. Google Play shows the price in your currency, and may round it.</li>
+        <li><svg aria-hidden="true"><use href="#i-trash"/></svg>Deleting your account doesn't cancel a subscription; cancel it in Google Play first. Refunds follow Google Play's policies. See the <a href="terms.html">terms</a>.</li>
+      </ul>
     </div>
   </section>
 
