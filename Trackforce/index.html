@@ -94,6 +94,7 @@
   .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
   .mark { width: 30px; height: 30px; border-radius: 9px; display: inline-grid; place-items: center; background: linear-gradient(140deg, var(--accent) 0%, #4A3AA7 100%); box-shadow: 0 6px 16px -6px var(--accent), inset 0 1px 0 rgba(255,255,255,.25); }
   .mark svg { width: 19px; height: 19px; }
+  .app-mark { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 6px 16px -6px rgba(20,160,110,.6), 0 0 0 1px var(--edge); }
   .links { display: flex; align-items: center; gap: 2px; }
   .links a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 7px 11px; border-radius: 999px; }
   .links a:hover { color: var(--ink); background: var(--surface-2); }
@@ -364,7 +365,7 @@
 
 <div class="nav-wrap" id="nav">
   <header class="container nav">
-    <a class="logo" href="./" aria-label="Trackforce home"><span class="mark" aria-hidden="true"><svg><use href="#i-bars"/></svg></span>Trackforce</a>
+    <a class="logo" href="./" aria-label="Trackforce home"><img class="app-mark" src="app-icon.png" alt="" width="32" height="32">Trackforce</a>
     <nav class="links" aria-label="Main">
       <a class="hide" href="#features">Features</a>
       <a class="hide" href="#premium">Premium</a>
@@ -661,7 +662,7 @@
 
 <footer class="container">
   <div class="fwrap">
-    <span class="logo" style="font-size:14px"><span class="mark" aria-hidden="true" style="width:24px;height:24px;border-radius:7px"><svg style="width:15px;height:15px"><use href="#i-bars"/></svg></span>Trackforce · by <a href="../" style="margin-left:4px">AlphaDays</a></span>
+    <span class="logo" style="font-size:14px"><img class="app-mark" src="app-icon.png" alt="" width="24" height="24" style="width:24px;height:24px;border-radius:7px">Trackforce · by <a href="../" style="margin-left:4px">AlphaDays</a></span>
     <nav aria-label="Footer">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
