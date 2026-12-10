@@ -110,7 +110,8 @@
   @media (min-width: 600px) { .dock a { width: 84px; height: 84px; border-radius: 22px; } }
   .dock a:hover { transform: translateY(-6px) scale(1.04); }
   .dock img { width: 100%; height: 100%; object-fit: cover; }
-  .dock .fit img { object-fit: contain; padding: 14%; }
+  .dock .fit { background: #000; }
+  .dock .fit img { object-fit: cover; transform: scale(1.12); }
   .dock span { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); font-size: 12px; color: var(--ink2); white-space: nowrap; opacity: 0; transition: opacity .2s, bottom .2s; }
   .dock a:hover span { opacity: 1; bottom: -26px; }
 
@@ -136,7 +137,8 @@
   .app-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
   .app-icon { width: 60px; height: 60px; border-radius: 16px; overflow: hidden; background: #0B0B0D; box-shadow: 0 6px 16px rgba(0,0,0,.16); flex: none; }
   .app-icon img { width: 100%; height: 100%; object-fit: cover; }
-  .app-icon.fit img { object-fit: contain; padding: 13%; }
+  .app-icon.fit { background: #000; }
+  .app-icon.fit img { object-fit: cover; transform: scale(1.12); }
   .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .02em; }
   .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .status.live { color: var(--ok); background: var(--ok-soft); }
