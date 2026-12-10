@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seamark Terms of Service</title>
+<meta name="description" content="The terms for using Seamark, the Markdown and Mermaid reader by AlphaDays.">
+<meta property="og:title" content="Seamark Terms of Service">
+<meta property="og:description" content="The terms for using Seamark, the Markdown and Mermaid reader by AlphaDays.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F5F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0D10" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<style>
+  @font-face { font-family: "Geist"; src: url("../Gobrief/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("../Gobrief/assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    color-scheme: light dark;
+    --bg: #F5F8FA; --page: #FFFFFF; --soft: #EDF3F6;
+    --text: #15202A; --muted: #52606C; --faint: #6E7B86;
+    --border: #DCE4EA; --border2: #C8D3DB;
+    --accent: #0B6F86; --accent-soft: rgba(11,111,134,.08); --accent-line: rgba(11,111,134,.26);
+    --shadow: 0 1px 2px rgba(16,32,42,.05), 0 10px 28px rgba(16,32,42,.07);
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A0D10; --page: #12161A; --soft: #182027;
+      --text: #E6EBEF; --muted: #9AA6B0; --faint: #84909A;
+      --border: #232B33; --border2: #33404B;
+      --accent: #5CC6DA; --accent-soft: rgba(92,198,218,.10); --accent-line: rgba(92,198,218,.28);
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16.5px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 420px; z-index: -1; background: radial-gradient(60% 100% at 50% 0%, var(--accent-soft), transparent 75%); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  strong { font-weight: 650; }
+  .skip { position: absolute; left: 16px; top: -60px; background: var(--text); color: var(--bg); padding: 9px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  .nav-wrap { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav { max-width: 1080px; margin: 0 auto; padding: 0 16px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .nav nav { display: flex; gap: 2px; }
+  .nav nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 11px; border-radius: 8px; }
+  .nav nav a:hover, .nav nav a[aria-current] { color: var(--text); background: var(--soft); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 72px; }
+  .layout { display: block; }
+  @media (min-width: 1000px) { .layout { display: grid; grid-template-columns: 230px minmax(0, 700px); gap: 56px; justify-content: center; } }
+  .toc { display: none; }
+  @media (min-width: 1000px) { .toc { display: block; position: sticky; top: 84px; align-self: start; padding-top: 48px; } }
+  .toc p { margin: 0 0 8px; font: 600 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.4; }
+  .toc a::before { counter-increment: t; content: counter(t); min-width: 16px; color: var(--faint); font: 500 12.5px/1.6 var(--mono); }
+  .toc a:hover { background: var(--soft); color: var(--text); }
+
+  .doc { max-width: 700px; margin: 0 auto; min-width: 0; }
+  .head { padding: 44px 0 4px; }
+  .eyebrow { margin: 0; font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 10px 0 14px; font-size: clamp(34px, 7vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
+  .meta { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--muted); font-size: 13.5px; }
+  .meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .intro { margin: 22px 0 0; color: var(--muted); font-size: 17px; }
+
+  .summary { margin: 26px 0 8px; padding: 20px 22px; border-radius: 20px; border: 1px solid var(--accent-line); background: var(--accent-soft); }
+  .summary strong.t { display: block; margin-bottom: 8px; font-size: 15px; }
+  .summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .summary li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15.5px; }
+  .summary svg { width: 18px; height: 18px; margin-top: 3px; color: var(--accent); }
+
+  section { scroll-margin-top: 80px; }
+  h2 { display: flex; align-items: flex-start; gap: 12px; margin: 44px 0 12px; font-size: 22px; line-height: 1.25; letter-spacing: -.015em; }
+  h2 .n { display: inline-grid; place-items: center; flex: none; min-width: 28px; height: 28px; margin-top: 0; border-radius: 9px; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent); font: 600 12.5px/1 var(--mono); }
+  p { margin: 0 0 14px; }
+  ul.dots { margin: 0 0 16px; padding-left: 20px; }
+  ul.dots li { margin: 6px 0; }
+  ul.dots li::marker { color: var(--accent); }
+  .note { margin: 16px 0; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--page); box-shadow: var(--shadow); font-size: 15.5px; }
+  .note > :last-child { margin-bottom: 0; }
+
+  .foot { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; color: var(--faint); font-size: 14px; }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--text); }
+  .top-link { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="nav-wrap">
+  <header class="nav">
+    <a class="brand" href="./"><img src="app-icon.png" alt="" width="30" height="30">Seamark</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html" aria-current="page">Terms</a>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#what">What Seamark is</a></li>
+      <li><a href="#documents">Your documents</a></li>
+      <li><a href="#folders">Linked folders and edits</a></li>
+      <li><a href="#internet">Content from the internet</a></li>
+      <li><a href="#device">Device features</a></li>
+      <li><a href="#fair">Using Seamark fairly</a></li>
+      <li><a href="#app">Our app</a></li>
+      <li><a href="#availability">Changes and availability</a></li>
+      <li><a href="#liability">Disclaimer and liability</a></li>
+      <li><a href="#law">Law</a></li>
+      <li><a href="#changes">Changes to these terms</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </aside>
+
+  <main class="doc" id="content">
+    <div class="head">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <span class="meta"><i aria-hidden="true"></i>Effective 10 December 2026</span>
+      <p class="intro">These terms are an agreement between you and AlphaDays ("we", "us"), the maker of Seamark. By using the app you accept them. Please also read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="summary">
+      <strong class="t">The short version</strong>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your documents are yours, and they stay on your device.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Only import content you have the right to use.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>We can't recover your library, so keep a backup.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Seamark is provided as is, and the laws of India apply.</li>
+      </ul>
+    </div>
+
+    <section id="what">
+      <h2><span class="n">1</span>What Seamark is</h2>
+      <p>Seamark is a reader for Markdown documents and Mermaid diagrams on Android, iOS and iPadOS. It lets you bring in files, folders, ZIP archives, links and public GitHub repositories, and read, search, highlight, annotate and edit them on your device.</p>
+      <p>Seamark shows documents as they are written. How a document looks can differ from how other apps or websites show it, and some Markdown or Mermaid features may not be supported.</p>
+    </section>
+
+    <section id="documents">
+      <h2><span class="n">2</span>Your documents</h2>
+      <p>The documents, notes and highlights in your library are yours. Seamark stores them only on your device, and we never receive them (see the <a href="privacy-policy.html">Privacy Policy</a>).</p>
+      <ul class="dots">
+        <li><strong>Your right to the content.</strong> Only import documents you're allowed to copy and use. Content from repositories and websites stays subject to its own licence and to the rights of its owners.</li>
+        <li><strong>Keeping it safe.</strong> You're responsible for your device and its lock. Because nothing is kept on a server, we can't recover a lost library. Use Seamark's export and backup options to keep a copy.</li>
+        <li><strong>Uninstalling</strong> Seamark deletes everything it stores.</li>
+      </ul>
+    </section>
+
+    <section id="folders">
+      <h2><span class="n">3</span>Linked folders and edits</h2>
+      <p>On Android you can link a folder on your phone, such as an Obsidian vault or a Syncthing or Drive folder. Seamark follows its changes, and when you edit or create a document there, it writes the change back to that folder, so it changes the original file. Keep your own copies of anything important before editing. You can unlink a folder at any time.</p>
+      <p>When you check an imported GitHub repository for updates, Seamark asks before replacing documents you've edited. Choosing to accept an update replaces your version.</p>
+    </section>
+
+    <section id="internet">
+      <h2><span class="n">4</span>Content from the internet</h2>
+      <p>When you import from GitHub, add a link or open a document with web images, Seamark fetches that content directly from the server you chose. Those services, such as GitHub, are run by others under their own terms, and we can't promise they'll always be available.</p>
+      <p>We don't control, check or endorse content you bring in from the internet. Links you tap in a document open in your browser.</p>
+    </section>
+
+    <section id="device">
+      <h2><span class="n">5</span>Device features</h2>
+      <ul class="dots">
+        <li><strong>App lock</strong> uses your device's own fingerprint, face or screen-lock check. If your device can't confirm it's you, Seamark stays locked.</li>
+        <li><strong>Read aloud</strong> uses the text-to-speech engine you've chosen on your device, under that engine's own terms.</li>
+        <li><strong>Exports and backups</strong> are handed to the place or app you pick. What happens to them next is up to you and that app.</li>
+      </ul>
+    </section>
+
+    <section id="fair">
+      <h2><span class="n">6</span>Using Seamark fairly</h2>
+      <p>Don't use Seamark for anything unlawful, to infringe anyone's rights, or to try to break, overload or misuse the services it connects to.</p>
+    </section>
+
+    <section id="app">
+      <h2><span class="n">7</span>Our app</h2>
+      <p>The Seamark app, its design and its code belong to us. We give you a personal, non-transferable right to use it. Don't copy, resell or redistribute it.</p>
+    </section>
+
+    <section id="availability">
+      <h2><span class="n">8</span>Changes and availability</h2>
+      <p>We work to keep Seamark working and correct, but we may change, pause or stop features or the app. You can stop using Seamark at any time.</p>
+    </section>
+
+    <section id="liability">
+      <h2><span class="n">9</span>Disclaimer and limit of liability</h2>
+      <p>Seamark is provided "as is". To the extent the law allows, we don't guarantee it will be error-free or uninterrupted, and we aren't liable for indirect or consequential losses, or for lost or changed documents. Our total liability to you is limited to the amount, if any, you paid us for Seamark in the 12 months before the claim.</p>
+      <div class="note"><p>Nothing in these terms limits rights you have under consumer protection law that can't be limited.</p></div>
+    </section>
+
+    <section id="law">
+      <h2><span class="n">10</span>Law</h2>
+      <p>These terms are governed by the laws of India, and disputes go to the courts of India.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="n">11</span>Changes to these terms</h2>
+      <p>We may update these terms. The new version will be posted at this address with a new effective date. If you keep using Seamark after that, the new terms apply.</p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="n">12</span>Contact</h2>
+      <p>AlphaDays · <a href="mailto:thealphadays@gmail.com?subject=Seamark">thealphadays@gmail.com</a></p>
+    </section>
+
+    <footer class="foot">
+      <span>Seamark · Terms of Service · Effective 10 December 2026</span>
+      <span><a href="./">Home</a> · <a href="privacy-policy.html">Privacy</a> · <a class="top-link" href="#content">Back to top ↑</a></span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

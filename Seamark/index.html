@@ -4,301 +4,584 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seamark — Markdown and Mermaid reader</title>
-<meta name="description" content="Seamark is a reader for Markdown documents and Mermaid diagrams on Android and iOS. No accounts, no ads, no tracking. Your documents stay on your device.">
-<meta property="og:title" content="Seamark — Markdown and Mermaid reader">
-<meta property="og:description" content="Read Markdown and Mermaid diagrams beautifully. No accounts, no ads, no tracking.">
+<meta name="description" content="Seamark is a calm, offline-first reader for Markdown and Mermaid on Android, iOS and iPadOS: diagrams drawn, code coloured, maths typeset, and your place remembered. No account, no ads, no tracking.">
+<meta property="og:title" content="Seamark — read Markdown with diagrams drawn">
+<meta property="og:description" content="A calm, offline-first reader for Markdown and Mermaid. No account, no ads, no tracking.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vss-weblabs.github.io/App-docs/Seamark/app-icon.png">
-<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B4F63">
 <link rel="icon" type="image/png" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <style>
-  /* Seamark's own palette, matching its privacy policy page. */
+  @font-face { font-family: "Geist"; src: url("../Gobrief/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("../Gobrief/assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+  /* Seamark's own colours: the reader's teal accent, the store art's deep sea and lighthouse amber. */
   :root {
     color-scheme: light dark;
-    --bg: #F7F8FA; --page: #FFFFFF; --soft: #EFF3F6;
-    --text: #1C2127; --muted: #5B6570; --faint: #7A848E;
-    --border: #DDE3E9; --border2: #C9D2DA;
-    --accent: #0B6F86; --accent-soft: rgba(11,111,134,.08); --accent-line: rgba(11,111,134,.25);
-    --deep1: #0A3A4A; --deep2: #062430;
+    --bg: #F5F8FA; --page: #FFFFFF; --soft: #EDF3F6; --soft2: #E4F3F6;
+    --text: #15202A; --muted: #52606C; --faint: #6E7B86;
+    --border: #DCE4EA; --border2: #C8D3DB;
+    --accent: #0B6F86; --accent-2: #2A8599; --accent-soft: rgba(11,111,134,.08); --accent-line: rgba(11,111,134,.26);
+    --amber: #F5A524; --amber-ink: #9A5B00; --amber-soft: rgba(245,165,36,.14);
+    --sea1: #128AA6; --sea2: #0B5D74; --sea3: #06364A;
     --shadow: 0 1px 2px rgba(16,32,42,.05), 0 10px 28px rgba(16,32,42,.07);
-    --shadow-lift: 0 2px 6px rgba(16,32,42,.06), 0 22px 44px rgba(16,32,42,.12);
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow-lift: 0 2px 6px rgba(16,32,42,.06), 0 24px 48px rgba(16,32,42,.13);
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(.22,1,.36,1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0E1013; --page: #15171B; --soft: #1B1F24;
-      --text: #E4E6E9; --muted: #9AA1AA; --faint: #858D96;
-      --border: #2A2F36; --border2: #39404A;
-      --accent: #5CC6DA; --accent-soft: rgba(92,198,218,.10); --accent-line: rgba(92,198,218,.28);
+      --bg: #0A0D10; --page: #12161A; --soft: #182027; --soft2: #13262D;
+      --text: #E6EBEF; --muted: #9AA6B0; --faint: #84909A;
+      --border: #232B33; --border2: #33404B;
+      --accent: #5CC6DA; --accent-2: #7FD3E3; --accent-soft: rgba(92,198,218,.10); --accent-line: rgba(92,198,218,.28);
+      --amber-ink: #F5B545; --amber-soft: rgba(245,165,36,.13);
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
-      --shadow-lift: 0 2px 6px rgba(0,0,0,.45), 0 22px 44px rgba(0,0,0,.5);
+      --shadow-lift: 0 2px 6px rgba(0,0,0,.45), 0 24px 48px rgba(0,0,0,.55);
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-x: clip; }
   img { display: block; max-width: 100%; }
   svg { flex: none; }
   a { color: var(--accent); text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 28px; } }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+  code { font: .9em var(--mono); padding: 1px 6px; border-radius: 6px; background: var(--soft); }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--text); color: var(--bg); padding: 9px 14px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .container { padding: 0 28px; } }
 
-  /* Top bar */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: .01em; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); color: var(--muted); font-size: 14px; text-decoration: none; }
-  .back:hover { color: var(--text); border-color: var(--border2); }
-  .back svg { width: 15px; height: 15px; }
+  /* Nav — sits on the sea, turns solid when scrolled */
+  .nav-wrap { position: sticky; top: 0; z-index: 40; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+  .nav-wrap.scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: var(--border); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; color: #fff; text-decoration: none; transition: color .25s; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .links { display: flex; align-items: center; gap: 2px; }
+  .links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: 14px; padding: 7px 11px; border-radius: 8px; transition: color .2s, background .2s; }
+  .links a:hover { color: #fff; background: rgba(255,255,255,.1); }
+  .links .hide { display: none; }
+  @media (min-width: 760px) { .links .hide { display: inline-block; } }
+  .links .back { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; }
+  .links .back svg { width: 14px; height: 14px; }
+  .nav-wrap.scrolled .brand { color: var(--text); }
+  .nav-wrap.scrolled .links a { color: var(--muted); }
+  .nav-wrap.scrolled .links a:hover { color: var(--text); background: var(--soft); }
+  .nav-wrap.scrolled .links .back { border-color: var(--border); }
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; margin-top: 4px; border-radius: 28px; padding: 44px 22px 0; color: #E8F4F7; background: linear-gradient(170deg, var(--deep1), var(--deep2)); box-shadow: var(--shadow-lift); isolation: isolate; }
-  @media (min-width: 860px) { .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; padding: 60px 52px 0; } }
-  .hero::before { content: ""; position: absolute; z-index: -1; right: -120px; top: -160px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(92,198,218,.28), transparent 68%); }
-  .hero::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 90px; opacity: .55;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40c100-30 200 30 300 0s200-30 300 0 200 30 300 0 200-30 300 0v50H0z' fill='%2309506A'/%3E%3Cpath d='M0 62c100-24 200 24 300 0s200-24 300 0 200 24 300 0 200-24 300 0v28H0z' fill='%23083F52'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
-  .hero-copy { padding-bottom: 36px; }
-  .hero-icon { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,.35); margin-bottom: 22px; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: rgba(92,198,218,.14); color: #9BE3F0; font: 600 12px/1.4 var(--mono); letter-spacing: .04em; }
-  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #F5C451; box-shadow: 0 0 0 3px rgba(245,196,81,.2); }
-  h1 { margin: 0 0 14px; font-size: clamp(38px, 7.5vw, 60px); line-height: 1.04; letter-spacing: -.03em; font-weight: 750; color: #FFFFFF; }
-  .lede { margin: 0 0 26px; font-size: 18px; color: #B9D4DB; max-width: 30em; }
+  /* Hero — deep sea with a sweeping lighthouse beam */
+  .hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -64px; padding: 120px 0 0; color: #EAF6F9; background: linear-gradient(165deg, var(--sea1) 0%, var(--sea2) 45%, var(--sea3) 100%); }
+  .beam { position: absolute; z-index: -1; left: 8%; top: 60px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255,214,140,.16), transparent 9%, transparent 91%, rgba(255,214,140,.16)); -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 60%); mask-image: radial-gradient(circle, #000 0%, transparent 60%); }
+  @media (prefers-reduced-motion: no-preference) { .beam { animation: sweep 14s linear infinite; } }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .hero::before { content: ""; position: absolute; z-index: -1; right: -10%; top: -20%; width: 60%; height: 80%; background: radial-gradient(closest-side, rgba(92,198,218,.25), transparent); }
+  .waves { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 160px; }
+  .waves path { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 1.5; }
+  .hero-grid { display: grid; gap: 40px; align-items: end; }
+  @media (min-width: 920px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 24px; } }
+  .hero-copy { padding-bottom: 72px; }
+  @media (min-width: 920px) { .hero-copy { padding-bottom: 120px; } }
+  .hero-icon { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.12); }
+  .tag { display: inline-flex; align-items: center; gap: 8px; margin: 24px 0 0; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #CDEDF3; font: 500 12.5px/1.3 var(--mono); }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
+  .hero h1 { margin: 18px 0 18px; font-size: clamp(40px, 6.6vw, 68px); line-height: 1.02; letter-spacing: -.04em; font-weight: 750; color: #fff; }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .lede { margin: 0 0 30px; font-size: clamp(16.5px, 2vw, 19px); color: #C4E2E9; max-width: 33em; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; }
-  .btn svg { width: 17px; height: 17px; }
-  .btn-light { background: #FFFFFF; color: #062430; }
-  .btn-light:hover { background: #E8F6F9; }
-  .btn-soon { background: rgba(255,255,255,.06); color: #B9D4DB; border: 1px dashed rgba(185,212,219,.4); cursor: default; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; transition: transform .3s var(--ease), background .2s, border-color .2s; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-amber { background: var(--amber); color: #2B1800; box-shadow: 0 10px 24px -10px rgba(245,165,36,.9); }
+  .btn-amber:hover { transform: translateY(-1px); }
+  .btn-glass { background: rgba(255,255,255,.08); color: #E3F4F8; border-color: rgba(255,255,255,.2); }
+  .btn-glass:hover { background: rgba(255,255,255,.14); }
+  .btn-soon { background: transparent; color: #A9CFD8; border: 1px dashed rgba(169,207,216,.45); cursor: default; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn-accent { color: #06252B; } }
+  .btn-accent:hover { transform: translateY(-1px); }
+  .btn-outline { background: var(--page); color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--border2); }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; color: #BFE0E7; }
+  .chips-row li { display: inline-flex; align-items: center; gap: 7px; }
+  .chips-row svg { width: 16px; height: 16px; color: var(--amber); }
 
-  /* Hero mock document */
-  .mock { align-self: end; margin: 0 auto -1px; width: 100%; max-width: 400px; border-radius: 22px 22px 0 0; background: #F9FBFC; color: #1C2127; padding: 18px 18px 26px; box-shadow: 0 -10px 40px rgba(0,0,0,.25); font-size: 13px; line-height: 1.5; position: relative; }
-  .mock-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #5B6570; font: 600 11px/1 var(--mono); }
-  .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: #DDE3E9; }
-  .mock-bar span { margin-left: auto; }
-  .mock h4 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
-  .mock p { margin: 0 0 10px; color: #4A535D; }
-  .mock code { font: 12px var(--mono); background: #EAF4F7; color: #0B6F86; padding: 1px 5px; border-radius: 5px; }
-  .mock mark { background: rgba(245,196,81,.35); color: inherit; padding: 0 2px; border-radius: 3px; }
-  .diagram { display: block; width: 100%; height: auto; margin-top: 4px; border: 1px solid #DDE3E9; border-radius: 12px; background: #FFFFFF; }
+  /* Hero phones */
+  .phones { position: relative; height: 470px; }
+  @media (min-width: 600px) { .phones { height: 560px; } }
+  .shot { position: absolute; bottom: -40px; width: 250px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1); background: #0B4F63; }
+  @media (min-width: 600px) { .shot { width: 300px; } }
+  .shot img { width: 100%; height: auto; }
+  .shot.back { left: 50%; transform: translateX(-92%) rotate(-7deg); bottom: -70px; opacity: .92; }
+  .shot.front { left: 50%; transform: translateX(-18%) rotate(4deg); z-index: 2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot { transition: transform .7s var(--ease); }
+    .phones:hover .shot.back { transform: translateX(-100%) rotate(-9deg) translateY(-6px); }
+    .phones:hover .shot.front { transform: translateX(-12%) rotate(2deg) translateY(-12px); }
+  }
 
   /* Promise strip */
-  .promise { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .promise { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; position: relative; z-index: 3; transform: translateY(-50%); }
   @media (min-width: 760px) { .promise { grid-template-columns: repeat(4, 1fr); } }
-  .promise li { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--page); font-size: 14.5px; font-weight: 600; }
-  .promise svg { width: 20px; height: 20px; color: var(--accent); }
+  .promise li { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--page); box-shadow: var(--shadow-lift); font-weight: 600; font-size: 14.5px; }
+  .promise .pi { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .promise svg { width: 19px; height: 19px; }
+  .promise small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 
   /* Sections */
-  section { padding: 56px 0 8px; scroll-margin-top: 16px; }
-  .eyebrow { margin: 0 0 8px; font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  h2 { margin: 0 0 22px; font-size: clamp(28px, 4.6vw, 38px); line-height: 1.1; letter-spacing: -.025em; }
+  section { position: relative; scroll-margin-top: 72px; }
+  .section { padding: 72px 0; }
+  .eyebrow { margin: 0 0 10px; font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  h2 { margin: 0; font-size: clamp(30px, 4.8vw, 46px); line-height: 1.06; letter-spacing: -.035em; font-weight: 720; }
+  h2 em { font-style: normal; color: var(--accent); }
+  .lead { margin: 14px 0 0; color: var(--muted); font-size: 17.5px; max-width: 36em; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
-  .features { display: grid; gap: 14px; }
-  @media (min-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 980px) { .features { grid-template-columns: repeat(3, 1fr); } }
-  .feature { padding: 22px; border-radius: 20px; border: 1px solid var(--border); background: var(--page); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
-  .feature:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--accent-line); }
-  .feature .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
-  .feature .ico svg { width: 21px; height: 21px; }
-  .feature h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  /* Why */
+  .why { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .why { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
+  .quote { position: relative; margin: 0; padding: 28px; border-radius: 24px; background: var(--page); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .quote::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 24px 0 0 24px; background: linear-gradient(var(--amber), var(--accent)); }
+  .quote p { margin: 0; font-size: 21px; line-height: 1.45; letter-spacing: -.015em; }
+  .quote b { color: var(--accent); }
+  .quote small { display: block; margin-top: 12px; color: var(--faint); font: 500 12.5px/1.4 var(--mono); }
+  .who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .who span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); font-size: 14px; color: var(--muted); }
+  .who svg { width: 15px; height: 15px; color: var(--accent); }
+
+  /* Screens carousel */
+  .screens-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+  .ctrls { display: flex; gap: 8px; }
+  .ctrls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--page); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .ctrls button:hover { border-color: var(--border2); transform: translateY(-1px); }
+  .ctrls svg { width: 18px; height: 18px; }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 16px; margin-top: 32px; padding: 6px 16px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  @media (min-width: 720px) { .rail { grid-auto-columns: 250px; padding-left: calc((100vw - min(1100px, 100vw)) / 2 + 28px); padding-right: 28px; } }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail figure { margin: 0; scroll-snap-align: start; }
+  .rail .frame { border-radius: 22px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--soft); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .rail figure:hover .frame { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .rail img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+  .rail figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; }
+  .rail figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+  /* Feature groups */
+  .groups { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  @media (min-width: 760px) { .groups { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .groups { grid-template-columns: repeat(6, 1fr); } .g-3 { grid-column: span 3; } .g-2 { grid-column: span 2; } }
+  .group { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 24px; border-radius: 24px; border: 1px solid var(--border); background: var(--page); box-shadow: var(--shadow); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+  .group:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: var(--accent-line); }
+  .group .gh { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .group .gi { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .group .gi svg { width: 21px; height: 21px; }
+  .group h3 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .group li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .group li b { color: var(--text); font-weight: 600; }
+  .group li svg { width: 16px; height: 16px; margin-top: 3px; color: var(--accent); }
+  .group .extra { margin-top: auto; padding-top: 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills span { padding: 4px 10px; border-radius: 999px; background: var(--soft2); color: var(--accent); font: 500 12px/1.4 var(--mono); }
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .themes div { border-radius: 12px; padding: 10px 8px; border: 1px solid var(--border); font-size: 11.5px; font-weight: 600; }
+  .themes div i { display: block; height: 4px; width: 70%; margin-top: 6px; border-radius: 2px; opacity: .6; background: currentColor; }
+  .themes div i + i { width: 45%; margin-top: 4px; }
+  .hl { display: grid; gap: 8px; font-size: 14px; color: var(--text); }
+  .hl p { margin: 0; line-height: 1.7; }
+  .hl mark { padding: 1px 3px; border-radius: 4px; color: inherit; }
+  .hl .m1 { background: rgba(245,165,36,.35); } .hl .m2 { background: rgba(92,198,218,.35); } .hl .m3 { background: rgba(232,123,164,.32); }
+  .hl .note { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: var(--soft); font-size: 12.5px; color: var(--muted); }
+  .hl .note svg { width: 14px; height: 14px; color: var(--amber-ink); }
+  .search { display: grid; gap: 8px; }
+  .search .bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 13.5px; color: var(--muted); }
+  .search .bar svg { width: 15px; height: 15px; }
+  .search .res { padding: 8px 12px; border-radius: 12px; background: var(--soft); font-size: 13px; color: var(--muted); }
+  .search .res b { color: var(--text); display: block; font-size: 13.5px; }
+  .search .res mark { background: var(--amber-soft); color: var(--text); border-radius: 3px; padding: 0 2px; }
+  .src-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .src-grid span { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 13px; font-weight: 500; }
+  .src-grid svg { width: 16px; height: 16px; color: var(--accent); }
 
   /* Privacy panel */
-  .privacy { display: grid; gap: 22px; padding: 28px 22px; border-radius: 24px; border: 1px solid var(--accent-line); background: var(--accent-soft); }
-  @media (min-width: 860px) { .privacy { grid-template-columns: 1fr 1fr; padding: 36px; gap: 36px; } }
-  .privacy h2 { margin-bottom: 12px; }
-  .privacy p { margin: 0 0 12px; color: var(--muted); }
-  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; }
-  .checks svg { width: 20px; height: 20px; margin-top: 2px; color: var(--accent); }
+  .privacy { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 28px; padding: 36px 24px; border-radius: 30px; color: #E3F4F8; background: linear-gradient(160deg, var(--sea2), var(--sea3)); box-shadow: var(--shadow-lift); }
+  @media (min-width: 900px) { .privacy { grid-template-columns: 1.1fr .9fr; padding: 52px; gap: 48px; } }
+  .privacy::before { content: ""; position: absolute; z-index: -1; right: -120px; top: -160px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(245,165,36,.18), transparent 65%); }
+  .privacy .eyebrow { color: var(--amber); }
+  .privacy h2 { color: #fff; }
+  .privacy p { color: #BFE0E7; margin: 14px 0 0; }
+  .privacy a { color: #fff; }
+  .zeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+  .zeros div { padding: 16px 10px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); text-align: center; }
+  .zeros b { display: block; font: 650 34px/1 var(--mono); color: #fff; letter-spacing: -.03em; }
+  .zeros span { display: block; margin-top: 6px; font-size: 13px; color: #A9CFD8; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: center; }
+  .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: 15.5px; color: #E3F4F8; }
+  .checks li:first-child { border-top: 0; }
+  .checks svg { width: 20px; height: 20px; margin-top: 2px; color: var(--amber); }
 
-  /* Link cards */
-  .links { display: grid; gap: 10px; }
-  @media (min-width: 720px) { .links { grid-template-columns: repeat(2, 1fr); } }
-  .link-card { display: grid; grid-template-columns: 42px 1fr 18px; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--border); background: var(--page); color: var(--text); text-decoration: none; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
-  .link-card:hover { border-color: var(--accent-line); transform: translateY(-1px); }
-  .link-card .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-  .link-card .ico svg { width: 20px; height: 20px; }
-  .link-card strong { display: block; font-size: 16px; }
-  .link-card .sub { display: block; color: var(--muted); font-size: 14px; }
-  .link-card .chev { width: 18px; height: 18px; color: var(--faint); }
+  /* FAQ */
+  .faq { display: grid; gap: 10px; margin-top: 36px; max-width: 820px; margin-left: auto; margin-right: auto; }
+  details { border-radius: 18px; border: 1px solid var(--border); background: var(--page); box-shadow: var(--shadow); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; cursor: pointer; list-style: none; font-weight: 600; font-size: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 20px; height: 20px; color: var(--muted); transition: transform .3s var(--ease); }
+  details[open] summary svg { transform: rotate(45deg); color: var(--accent); }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 15.5px; }
 
-  footer { margin-top: 56px; padding: 22px 0 40px; border-top: 1px solid var(--border); color: var(--faint); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; }
-  footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--text); }
+  /* Legal */
+  .legal { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  @media (min-width: 760px) { .legal { grid-template-columns: repeat(3, 1fr); } }
+  .lcard { display: grid; grid-template-columns: 44px 1fr 18px; align-items: center; gap: 14px; padding: 18px; border-radius: 20px; border: 1px solid var(--border); background: var(--page); color: var(--text); text-decoration: none; box-shadow: var(--shadow); transition: border-color .2s, transform .3s var(--ease); }
+  .lcard:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  .lcard .li { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .lcard .li svg { width: 20px; height: 20px; }
+  .lcard strong { display: block; font-size: 16px; }
+  .lcard span.s { display: block; color: var(--muted); font-size: 13.5px; }
+  .lcard .chev { width: 18px; height: 18px; color: var(--faint); }
+
+  /* Finale */
+  .finale { position: relative; isolation: isolate; overflow: hidden; padding: 72px 24px; border-radius: 30px; text-align: center; background: var(--page); border: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+  .finale::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(50% 70% at 50% 0%, var(--accent-soft), transparent 70%), radial-gradient(40% 50% at 50% 100%, var(--amber-soft), transparent 70%); }
+  .finale img { width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 20px; box-shadow: var(--shadow-lift); }
+  .finale h2 { max-width: 14em; margin: 0 auto; }
+  .finale p { margin: 14px auto 0; max-width: 32em; color: var(--muted); font-size: 17px; }
+  .finale .actions { justify-content: center; margin-top: 28px; }
+
+  footer { padding: 40px 0 48px; }
+  .fwrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--faint); font-size: 14px; }
+  .fwrap nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .fwrap a { color: var(--muted); text-decoration: none; }
+  .fwrap a:hover { color: var(--text); }
+  .fbrand { display: inline-flex; align-items: center; gap: 8px; }
+  .fbrand img { width: 22px; height: 22px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .fade { opacity: 0; transform: translateY(14px); animation: fadeup .9s var(--ease) forwards; }
+    @keyframes fadeup { to { opacity: 1; transform: none; } }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 2.3a1.2 1.2 0 0 0-.6 1.05v17.3a1.2 1.2 0 0 0 .6 1.05l9.8-9.7-9.8-9.7Zm11.3 8.2 2.9-2.9L7.1 1.1l8.8 9.4Zm0 3-8.8 9.4 11.7-6.5-2.9-2.9Zm4.5-3.9-2.4-1.3-3.1 3.2 3.1 3.1 2.4-1.3c1-.6 1-2.2 0-2.8Z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
     <symbol id="i-user-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6M16 16l5 5M21 16l-5 5"/></g></symbol>
     <symbol id="i-ad-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 4l16 16"/></g></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.4.7-1.3 1.9-2.6 3.1M6.3 7.6C4.6 8.8 3.3 10.5 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
-    <symbol id="i-md" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 15V9l2.5 3L11 9v6M15.5 9v6M13.5 13l2 2 2-2"/></g></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2M9.5 9.5l5 5M14.5 9.5l-5 5"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2Z"/><path d="M12 6.5v14"/></g></symbol>
     <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><path d="M10 5.5h4M17.5 8v8"/></g></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></g></symbol>
-    <symbol id="i-highlight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 7.5-7.5a2.1 2.1 0 0 0-3-3L6 12l-1 4 4-1Z"/><path d="M4 21h16"/></g></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 7.5-7.5a2.1 2.1 0 0 0-3-3L6 12l-1 4 4-1Z"/><path d="M4 21h16"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4h-4.5l-1 2h-5l-1-2H4Z"/></g></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
-    <symbol id="i-export" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></g></symbol>
-    <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M11 5h1M11 8h1M11 11h1M10.5 14h2v3h-2z"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></g></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></g></symbol>
   </defs>
 </svg>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="app-icon.png" alt="" width="30" height="30">Seamark</a>
-    <a class="back" href="../"><svg aria-hidden="true"><use href="#i-back"/></svg>All AlphaDays apps</a>
+<div class="nav-wrap" id="nav">
+  <header class="container nav">
+    <a class="brand" href="./"><img src="app-icon.png" alt="" width="32" height="32">Seamark</a>
+    <nav class="links" aria-label="Main">
+      <a class="hide" href="#features">Features</a>
+      <a class="hide" href="#screens">Screens</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a class="back hide" href="../"><svg aria-hidden="true"><use href="#i-back"/></svg>All apps</a>
+    </nav>
   </header>
+</div>
 
-  <main>
-    <div class="hero">
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="beam" aria-hidden="true"></div>
+    <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60c120-30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0"/>
+      <path d="M0 95c120-26 240 26 360 0s240-26 360 0 240 26 360 0 240-26 360 0"/>
+      <path d="M0 130c120-22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0"/>
+    </svg>
+    <div class="container hero-grid">
       <div class="hero-copy">
-        <img class="hero-icon" src="app-icon.png" alt="Seamark app icon" width="76" height="76">
-        <p class="tag">Coming soon · Android &amp; iOS</p>
-        <h1>Your Markdown, beautifully readable.</h1>
-        <p class="lede">Seamark is a calm reader for Markdown documents and Mermaid diagrams. Bring in notes, docs or whole GitHub repositories and read them anywhere, offline.</p>
-        <div class="actions">
+        <img class="hero-icon fade" src="app-icon.png" alt="Seamark app icon" width="84" height="84">
+        <p class="tag fade" style="animation-delay:60ms"><i aria-hidden="true"></i>Coming soon · Android, iOS &amp; iPadOS</p>
+        <h1 id="hero-title" class="fade" style="animation-delay:120ms">Read Markdown with <em>diagrams drawn</em> and code in colour.</h1>
+        <p class="lede fade" style="animation-delay:180ms">A calm, offline-first reader for Markdown and Mermaid. Seamark turns folders of <code style="background:rgba(255,255,255,.1);color:#fff">.md</code> files into a library: diagrams drawn, code coloured, maths typeset, and your place remembered in every document.</p>
+        <div class="actions fade" style="animation-delay:240ms">
+          <a class="btn btn-amber" href="#features">Explore features</a>
           <span class="btn btn-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-play"/></svg>Store link coming soon</span>
-          <a class="btn btn-light" href="privacy-policy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy policy</a>
         </div>
-      </div>
-
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span>README.md</span></div>
-        <h4>Release checklist</h4>
-        <p>Run <code>npm test</code>, then follow the <mark>deploy flow</mark> below.</p>
-        <svg class="diagram" viewBox="0 0 340 120" role="img">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0B6F86"/></marker></defs>
-          <g font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
-            <rect x="12" y="42" width="84" height="36" rx="9" fill="#EAF4F7" stroke="#0B6F86"/>
-            <text x="54" y="64" fill="#0A3A4A">Write</text>
-            <rect x="128" y="42" width="84" height="36" rx="9" fill="#EAF4F7" stroke="#0B6F86"/>
-            <text x="170" y="64" fill="#0A3A4A">Review</text>
-            <rect x="244" y="12" width="84" height="36" rx="9" fill="#0B6F86"/>
-            <text x="286" y="34" fill="#FFFFFF">Ship</text>
-            <rect x="244" y="72" width="84" height="36" rx="9" fill="#FFF6E0" stroke="#D6A23A"/>
-            <text x="286" y="94" fill="#6B4E10">Fix</text>
-            <path d="M96 60h30" stroke="#0B6F86" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
-            <path d="M212 56 242 34" stroke="#0B6F86" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
-            <path d="M212 64 242 86" stroke="#D6A23A" stroke-width="1.6" marker-end="url(#ar)" fill="none"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <ul class="promise" aria-label="Seamark's promises">
-      <li><svg aria-hidden="true"><use href="#i-user-off"/></svg>No account</li>
-      <li><svg aria-hidden="true"><use href="#i-ad-off"/></svg>No ads</li>
-      <li><svg aria-hidden="true"><use href="#i-eye-off"/></svg>No tracking</li>
-      <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Stays on your device</li>
-    </ul>
-
-    <section id="features">
-      <p class="eyebrow">Features</p>
-      <h2>Everything you need to read and keep docs</h2>
-      <div class="features">
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-md"/></svg></div>
-          <h3>Markdown, rendered well</h3>
-          <p>Clean typography, adjustable text size, and light and dark themes for comfortable reading.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-flow"/></svg></div>
-          <h3>Mermaid diagrams</h3>
-          <p>Flowcharts and other Mermaid diagrams appear right inside your documents.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-github"/></svg></div>
-          <h3>Import from GitHub or a link</h3>
-          <p>Bring in a public repository or any document link, and check it for updates later.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-folder"/></svg></div>
-          <h3>Files and linked folders</h3>
-          <p>Open or share files into Seamark. On Android, link a folder and edits are written back to it.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-search"/></svg></div>
-          <h3>Search, tags and links</h3>
-          <p>A searchable library with tags and links between documents, so notes stay connected.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-highlight"/></svg></div>
-          <h3>Highlights and notes</h3>
-          <p>Favourites, highlights and notes, and Seamark remembers where you stopped reading.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-          <h3>App lock</h3>
-          <p>Optionally lock Seamark with your fingerprint, face or screen-lock PIN.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-export"/></svg></div>
-          <h3>Export and back up</h3>
-          <p>Export documents as PDF, export folders, or back up your whole library to a file.</p>
-        </div>
-        <div class="feature">
-          <div class="ico"><svg aria-hidden="true"><use href="#i-speaker"/></svg></div>
-          <h3>Read aloud</h3>
-          <p>Listen to any document using your device's own text-to-speech voice.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="privacy">
-        <div>
-          <p class="eyebrow">Privacy</p>
-          <h2>Your documents never leave your device</h2>
-          <p>Seamark has no server that receives your data. It only goes online when you ask it to, such as importing a repository or opening a link, and those requests go straight to the site you chose.</p>
-          <p><a href="privacy-policy.html">Read the full privacy policy</a></p>
-        </div>
-        <ul class="checks">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No accounts or sign-in</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No advertising, analytics or advertising ID</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Library, notes and settings stored only in the app</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>App lock checked by your device; Seamark never sees biometrics</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Uninstalling Seamark deletes everything</li>
+        <ul class="chips-row fade" style="animation-delay:300ms">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Works fully offline</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No account</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No ads or tracking</li>
         </ul>
       </div>
-    </section>
+      <div class="phones fade" style="animation-delay:200ms" aria-hidden="true">
+        <div class="shot back"><img src="assets/screens/library.webp" alt="" width="432" height="768"></div>
+        <div class="shot front"><img src="assets/screens/diagrams.webp" alt="" width="432" height="768"></div>
+      </div>
+    </div>
+  </section>
 
-    <section id="legal">
-      <p class="eyebrow">Help &amp; legal</p>
-      <h2>Policies and contact</h2>
-      <nav class="links" aria-label="Legal">
-        <a class="link-card" href="privacy-policy.html">
-          <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-          <span><strong>Privacy Policy</strong><span class="sub">What Seamark stores, and where</span></span>
-          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-        </a>
-        <a class="link-card" href="mailto:thealphadays@gmail.com?subject=Seamark">
-          <span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-          <span><strong>Contact</strong><span class="sub">thealphadays@gmail.com</span></span>
-          <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-        </a>
+  <div class="container">
+    <ul class="promise" aria-label="Seamark's promises">
+      <li><span class="pi"><svg aria-hidden="true"><use href="#i-user-off"/></svg></span><span>No account<small>Nothing to sign up for</small></span></li>
+      <li><span class="pi"><svg aria-hidden="true"><use href="#i-ad-off"/></svg></span><span>No ads<small>Just your documents</small></span></li>
+      <li><span class="pi"><svg aria-hidden="true"><use href="#i-eye-off"/></svg></span><span>No tracking<small>No analytics of any kind</small></span></li>
+      <li><span class="pi"><svg aria-hidden="true"><use href="#i-offline"/></svg></span><span>On your device<small>Reads fully offline</small></span></li>
+    </ul>
+  </div>
+
+  <!-- Why -->
+  <section class="section" style="padding-top:8px" aria-labelledby="why-title">
+    <div class="container why">
+      <div class="reveal">
+        <p class="eyebrow">Why Seamark</p>
+        <h2 id="why-title">Your notes deserve better than <em>raw text.</em></h2>
+        <p class="lead">Course notes, design docs, Obsidian vaults, GitHub repositories. On a phone, most of that shows up as raw text, with diagrams as code blocks and maths as <code>$$</code> noise. Seamark renders all of it properly and treats a folder of notes like a book you can read, search, highlight and annotate.</p>
+        <div class="who">
+          <span><svg aria-hidden="true"><use href="#i-code"/></svg>Developers</span>
+          <span><svg aria-hidden="true"><use href="#i-cap"/></svg>Students</span>
+          <span><svg aria-hidden="true"><use href="#i-pen"/></svg>Writers</span>
+        </div>
+      </div>
+      <figure class="quote reveal">
+        <p><b>Seamark</b>: a beacon that guides sailors. <b>Sea</b> for Mermaid, <b>mark</b> for Markdown.</p>
+        <small>Where the name comes from</small>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Screens -->
+  <section class="section" id="screens" aria-labelledby="screens-title" style="padding-top:24px">
+    <div class="container screens-head reveal">
+      <div>
+        <p class="eyebrow">Screens</p>
+        <h2 id="screens-title">See it in action</h2>
+      </div>
+      <div class="ctrls">
+        <button type="button" id="prev" aria-label="Previous screens"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" id="next" aria-label="Next screens"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Seamark screenshots">
+      <figure><div class="frame"><img src="assets/screens/library.webp" alt="Seamark library with Continue reading, favourites and folders" width="432" height="768" loading="lazy"></div><figcaption>Library<span>Folders, favourites and progress</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/diagrams.webp" alt="A Mermaid flowchart drawn inside a document" width="432" height="768" loading="lazy"></div><figcaption>Mermaid diagrams<span>Drawn as you read</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/code.webp" alt="Syntax-highlighted code block" width="432" height="768" loading="lazy"></div><figcaption>Code in colour<span>60+ languages, copy button</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/highlights.webp" alt="Highlights in several colours with a note" width="432" height="768" loading="lazy"></div><figcaption>Highlights &amp; notes<span>Four colours, shareable</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/search.webp" alt="Full-text search results with highlighted snippets" width="432" height="768" loading="lazy"></div><figcaption>Full-text search<span>Titles, prose and code</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/zoom.webp" alt="A diagram opened full screen with pinch to zoom" width="432" height="768" loading="lazy"></div><figcaption>Pinch-zoom viewer<span>Diagrams and wide tables</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/add.webp" alt="Add sheet with files, folders, ZIP, GitHub and link options" width="432" height="768" loading="lazy"></div><figcaption>Import from anywhere<span>Files, ZIPs, GitHub, links</span></figcaption></figure>
+      <figure><div class="frame"><img src="assets/screens/settings.webp" alt="Seamark settings" width="432" height="768" loading="lazy"></div><figcaption>Settings<span>Themes, type and app lock</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="feat-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Features</p>
+        <h2 id="feat-title">Everything you need to <em>read and keep</em> your docs</h2>
+      </div>
+      <div class="groups">
+        <article class="group g-3 reveal">
+          <div class="gh"><span class="gi"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>Read beautifully</h3></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>GitHub-flavoured Markdown</b>: tables, task lists, footnotes and callouts.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Syntax highlighting</b> for 60+ languages, with captions and a copy button.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Maths</b> typeset, and foldable "Show answer" sections for study notes.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Contents, find in document, reading time left, and your place restored.</span></li>
+          </ul>
+          <div class="extra">
+            <div class="themes" aria-label="Reading themes">
+              <div style="background:#FFFFFF;color:#1C2127">Light<i></i><i></i></div>
+              <div style="background:#F6EEDD;color:#3F3021">Sepia<i></i><i></i></div>
+              <div style="background:#15171B;color:#E4E6E9">Dark<i></i><i></i></div>
+              <div style="background:#000000;color:#D9DCE0">Black<i></i><i></i></div>
+            </div>
+          </div>
+        </article>
+        <article class="group g-3 reveal">
+          <div class="gh"><span class="gi"><svg aria-hidden="true"><use href="#i-flow"/></svg></span><h3>Mermaid diagrams, drawn</h3></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Diagrams draw <b>as you scroll</b> and match your reading theme.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Open any diagram or wide table <b>full screen</b> and pinch to zoom.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Share diagrams as PNG or SVG.</span></li>
+          </ul>
+          <div class="extra">
+            <div class="pills"><span>flowchart</span><span>sequence</span><span>class</span><span>state</span><span>ER</span><span>Gantt</span><span>mind map</span><span>timeline</span></div>
+          </div>
+        </article>
+        <article class="group g-2 reveal">
+          <div class="gh"><span class="gi"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Highlights and notes</h3></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Highlight in <b>four colours</b> or attach a note.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Highlights stay in place when a document changes.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A Markdown editor for edits and new notes.</span></li>
+          </ul>
+          <div class="extra hl" aria-hidden="true">
+            <p>A cache trades a <mark class="m1">little freshness</mark> for a lot of <mark class="m2">speed</mark>. The trick is <mark class="m3">where it sits</mark>.</p>
+            <span class="note"><svg><use href="#i-note"/></svg>Check TTL on the session cache</span>
+          </div>
+        </article>
+        <article class="group g-2 reveal">
+          <div class="gh"><span class="gi"><svg aria-hidden="true"><use href="#i-search"/></svg></span><h3>Organise and find</h3></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Nested folders that <b>read like books</b>, favourites and Continue reading.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Full-text search</b> across titles, headings, prose and code.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tags, <code>[[wiki links]]</code> and backlinks.</span></li>
+          </ul>
+          <div class="extra search" aria-hidden="true">
+            <div class="bar"><svg><use href="#i-search"/></svg>cache invalidation</div>
+            <div class="res"><b>Caching strategies</b>…how it hears about <mark>cache invalidation</mark> events…</div>
+          </div>
+        </article>
+        <article class="group g-2 reveal">
+          <div class="gh"><span class="gi"><svg aria-hidden="true"><use href="#i-inbox"/></svg></span><h3>Bring it in from anywhere</h3></div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Files, folders or <b>ZIP archives</b>, structure kept.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A <b>public GitHub repo</b>, with Check for updates.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Linked folders</b> on Android, such as an Obsidian vault, synced two ways.</span></li>
+          </ul>
+          <div class="extra src-grid" aria-hidden="true">
+            <span><svg><use href="#i-folder"/></svg>Folders</span>
+            <span><svg><use href="#i-zip"/></svg>ZIP</span>
+            <span><svg><use href="#i-github"/></svg>GitHub</span>
+            <span><svg><use href="#i-link"/></svg>Links</span>
+            <span><svg><use href="#i-share"/></svg>Share sheet</span>
+            <span><svg><use href="#i-sync"/></svg>Linked folder</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section" id="privacy" aria-labelledby="priv-title" style="padding-top:24px">
+    <div class="container">
+      <div class="privacy reveal">
+        <div>
+          <p class="eyebrow">Yours, and private</p>
+          <h2 id="priv-title">Your documents never leave your device.</h2>
+          <p>Seamark has no server that receives your data. It only goes online when you ask it to, such as importing a repository or opening a link, and those requests go straight to the site you chose. <a href="privacy-policy.html">Read the privacy policy</a>.</p>
+          <div class="zeros">
+            <div><b>0</b><span>accounts</span></div>
+            <div><b>0</b><span>ads</span></div>
+            <div><b>0</b><span>trackers</span></div>
+          </div>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-file backup of your whole library, with highlights, notes and reading positions, that restores on a new phone</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optional app lock with fingerprint, face or phone PIN, checked by your device</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Read aloud with your phone's own voice, and export any document as a PDF</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Uninstalling Seamark deletes everything it stored</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Do I need an account?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Seamark has no accounts and no sign-in. Open the app and add your documents.</p></details>
+        <details class="reveal"><summary>Are my documents uploaded anywhere?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Your library, notes and settings are stored only inside the app on your device. Seamark goes online only when you import from GitHub or a link, check those for updates, or read a document with web images.</p></details>
+        <details class="reveal"><summary>Can it import private GitHub repositories?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Seamark imports public repositories, or one folder of one. For private notes, add the files, a folder or a ZIP directly, or link a folder on your phone (Android).</p></details>
+        <details class="reveal"><summary>Will updating a GitHub import overwrite my edits?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not silently. Check for updates merges changes from the source and asks before replacing documents you've edited.</p></details>
+        <details class="reveal"><summary>How do I move my library to a new phone?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Back up the whole library to one ZIP from Seamark, including highlights, notes and reading positions, then restore it on the new phone.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal -->
+  <section class="section" id="legal" aria-labelledby="legal-title" style="padding-top:24px">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">Help and legal</p>
+        <h2 id="legal-title">Policies and contact</h2>
+      </div>
+      <nav class="legal" aria-label="Legal">
+        <a class="lcard reveal" href="privacy-policy.html"><span class="li"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>Privacy Policy</strong><span class="s">What Seamark stores, and where</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="lcard reveal" href="terms.html"><span class="li"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span><strong>Terms of Service</strong><span class="s">Using Seamark</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="lcard reveal" href="mailto:thealphadays@gmail.com?subject=Seamark"><span class="li"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Contact</strong><span class="s">thealphadays@gmail.com</span></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
       </nav>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
-    <span>Seamark · by <a href="../">AlphaDays</a></span>
-    <span><a href="privacy-policy.html">Privacy</a> · <a href="mailto:thealphadays@gmail.com">Email</a></span>
-  </footer>
-</div>
+  <!-- Finale -->
+  <section class="section" aria-labelledby="fin-title" style="padding-top:16px">
+    <div class="container">
+      <div class="finale reveal">
+        <img src="app-icon.png" alt="" width="72" height="72">
+        <h2 id="fin-title">A calm home for everything you keep in <em>Markdown.</em></h2>
+        <p>Seamark is coming soon to Google Play and the App Store. Questions or ideas until then? Write any time.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="mailto:thealphadays@gmail.com?subject=Seamark"><svg aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+          <a class="btn btn-outline" href="../">More apps by AlphaDays</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div class="fwrap">
+    <span class="fbrand"><img src="app-icon.png" alt="" width="22" height="22">Seamark · by <a href="../">AlphaDays</a></span>
+    <nav aria-label="Footer">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:thealphadays@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var rail = document.getElementById('rail');
+    function step(dir) { rail.scrollBy({ left: dir * Math.max(260, rail.clientWidth * 0.8), behavior: 'smooth' }); }
+    document.getElementById('prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('next').addEventListener('click', function () { step(1); });
+
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 </body>
 </html>
