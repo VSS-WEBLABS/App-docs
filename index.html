@@ -186,6 +186,8 @@
   .author-links a:hover { border-color: var(--line2); background: var(--surface2); transform: translateY(-1px); }
   .author-links .li { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface2); border: 1px solid var(--line); }
   .author-links .li svg { width: 18px; height: 18px; }
+  .author-links .app-li { overflow: hidden; padding: 0; border: 0; }
+  .author-links .app-li img { width: 100%; height: 100%; object-fit: cover; }
   .author-links .t { min-width: 0; }
   .author-links strong { display: block; font-size: 14.5px; font-weight: 600; }
   .author-links small { display: block; color: var(--ink3); font: 12px/1.4 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -320,7 +322,7 @@
           </div>
           <h3>Trackforce</h3>
           <p class="cat">Finance · Budgeting</p>
-          <p class="desc">Your money, tracked on your phone. Bank messages become entries, and your data stays on your device.</p>
+          <p class="desc">Your money, tracked on your phone and shared with no one. Bank SMS become drafts you confirm, and everything stays encrypted on your device.</p>
           <ul class="features">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bank and card SMS become transactions automatically</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Budgets, goals, investments and loans in one place</li>
@@ -329,6 +331,7 @@
           <div class="app-actions">
             <a class="btn btn-primary" href="Trackforce/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Visit Trackforce</a>
             <div class="links">
+              <a href="Trackforce/#features"><svg aria-hidden="true"><use href="#i-check"/></svg>Features</a>
               <a href="Trackforce/privacy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
               <a href="Trackforce/terms.html"><svg aria-hidden="true"><use href="#i-doc"/></svg>Terms</a>
               <a href="Trackforce/delete-account.html"><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete account</a>
@@ -353,7 +356,9 @@
           <div class="app-actions">
             <a class="btn btn-primary" href="Seamark/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Visit Seamark</a>
             <div class="links">
+              <a href="Seamark/#features"><svg aria-hidden="true"><use href="#i-check"/></svg>Features</a>
               <a href="Seamark/privacy-policy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+              <a href="mailto:thealphadays@gmail.com?subject=Seamark"><svg aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
             </div>
           </div>
         </article>
@@ -431,8 +436,18 @@
               <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a href="Gobrief/">
-              <span class="li"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="li app-li" style="background:#000"><img src="Gobrief/assets/brand/gobrief-mark.webp" alt="" width="36" height="36" style="transform:scale(1.12)"></span>
               <span class="t"><strong>GoBrief website</strong><small>Books, tracks and plans</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="Trackforce/">
+              <span class="li app-li"><img src="Trackforce/app-icon.png" alt="" width="36" height="36"></span>
+              <span class="t"><strong>Trackforce website</strong><small>Money, tracked on your phone</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="Seamark/">
+              <span class="li app-li"><img src="Seamark/app-icon.png" alt="" width="36" height="36"></span>
+              <span class="t"><strong>Seamark website</strong><small>Markdown and Mermaid reader</small></span>
               <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.bookiepia.app" target="_blank" rel="noopener">
