@@ -157,6 +157,20 @@
   .links a:hover { color: var(--ink); border-color: var(--line2); background: var(--surface2); }
   .links svg { width: 14px; height: 14px; }
 
+  /* Open source card */
+  .oss { position: relative; overflow: hidden; display: grid; gap: 24px; padding: 24px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+  @media (min-width: 900px) { .oss { grid-template-columns: 1fr 1fr; align-items: center; padding: 32px; gap: 36px; } }
+  .oss::before { content: ""; position: absolute; inset: -1px -1px auto -1px; height: 160px; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(110,86,207,.12), transparent); }
+  .oss > * { position: relative; }
+  .oss h3 { margin: 0 0 2px; font-size: 22px; font-weight: 650; letter-spacing: -.025em; }
+  .oss .desc { color: var(--ink2); margin: 0 0 18px; font-size: 15px; }
+  .oss-mark { width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #6E56CF, #01875F); box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+  .oss-mark svg { width: 24px; height: 24px; }
+  .oss .features svg { color: #7C66E0; }
+  .oss-term { border-radius: 16px; background: #0D0D12; color: #E6E6EE; padding: 18px; font: 12.5px/1.7 var(--mono); white-space: pre; overflow-x: auto; box-shadow: 0 0 0 1px rgba(255,255,255,.06), var(--shadow-lift); }
+  .oss-term .u { color: #fff; } .oss-term .u::before { content: "> "; color: #D97757; }
+  .oss-term .d { color: #8C8CA0; } .oss-term .k { color: #4FD6A0; }
+
   /* Approach */
   .grid3 { display: grid; gap: 1px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--line); }
   @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
@@ -251,7 +265,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#apps">Apps</a>
-      <a class="hide-sm" href="#approach">Approach</a>
+      <a class="hide-sm" href="#opensource">Open source</a>
       <a class="hide-sm" href="#about">About</a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
@@ -367,12 +381,50 @@
     </div>
   </section>
 
+  <!-- Open source -->
+  <section id="opensource" class="section" style="padding-top: 16px;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 — Open source</p>
+          <h2>Tools we share</h2>
+        </div>
+        <p>The tooling behind our own releases, free under the MIT license.</p>
+      </div>
+      <article class="oss reveal">
+        <div class="oss-copy">
+          <div class="app-top" style="justify-content:flex-start">
+            <span class="oss-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></span>
+            <span class="status live">MIT · Open source</span>
+          </div>
+          <h3>Play Console MCP</h3>
+          <p class="cat" style="color:#7C66E0">Developer tool · MCP server + Claude Code skill</p>
+          <p class="desc">Release and manage Android apps on Google Play by asking Claude. Every build is checked against Google's live rules before it uploads, and the AI can use the Play key but never read it.</p>
+          <ul class="features">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>28 tools: releases, rollouts, listings, reviews, vitals and purchases</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Build checks for target API, Billing Library, 16 KB pages and signing</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Four layers keep the service-account key away from the AI</li>
+          </ul>
+          <div class="app-actions" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <a class="btn btn-primary" href="PlayConsoleMCP/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Visit the page</a>
+            <a class="btn btn-outline" href="https://github.com/VSS-WEBLABS/play-console-mcp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+          </div>
+        </div>
+        <div class="oss-term" aria-hidden="true"><span class="u">Release app-release.aab to internal testing.</span>
+<span class="d">  ⏺ play_preflight_check</span>
+    <span class="k">✓</span> targetSdk 36 · Billing 8 · 16 KB aligned
+<span class="d">  ⏺ play_upload_release  track=internal</span>
+    <span class="k">✓</span> uploaded with release notes</div>
+      </article>
+    </div>
+  </section>
+
   <!-- Approach -->
   <section id="approach" class="section" style="padding-top: 16px;">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">02 — Approach</p>
+          <p class="kicker">03 — Approach</p>
           <h2>How we build</h2>
         </div>
       </div>
@@ -404,7 +456,7 @@
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="kicker">03 — About</p>
+          <p class="kicker">04 — About</p>
           <h2>The person behind the apps</h2>
         </div>
       </div>
@@ -467,7 +519,7 @@
     <div class="container">
       <div class="contact reveal">
         <div>
-          <p class="kicker">04 — Contact</p>
+          <p class="kicker">05 — Contact</p>
           <h2>Questions, feedback or data requests?</h2>
           <p>Support, privacy questions and account deletion requests all go to one inbox.</p>
         </div>
@@ -484,6 +536,7 @@
       <a href="Gobrief/">GoBrief</a>
       <a href="Trackforce/">Trackforce</a>
       <a href="Seamark/">Seamark</a>
+      <a href="PlayConsoleMCP/">Play Console MCP</a>
       <a href="https://github.com/VSS-WEBLABS" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:thealphadays@gmail.com">Email</a>
     </nav>
