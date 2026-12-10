@@ -176,7 +176,8 @@
   .flow text.s { font-size: 11.5px; fill: var(--ink-3); }
   .flow .ar { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
   .flow .ar.x { stroke: var(--red); stroke-dasharray: 5 5; }
-  .flow .lab { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+  .flow .lab { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+  .flow .ah { fill: var(--ink-3); }
   .flow .lab.x { fill: var(--red); }
 
   /* Layers */
@@ -347,10 +348,10 @@
           <h3>Every build is checked</h3>
           <p>Its own ZIP64, protobuf, binary-XML and ELF parsers inspect AABs and APKs without the Android SDK.</p>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Target API level and Billing Library version</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>16 KB page alignment and 64-bit ABIs</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Debug or missing signatures</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><code>android:exported</code> and 35+ sensitive permissions</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Target API level and Billing Library version</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>16 KB page alignment and 64-bit ABIs</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Debug or missing signatures</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><code>android:exported</code> and 35+ sensitive permissions</span></li>
           </ul>
         </article>
         <article class="hl reveal">
@@ -444,42 +445,48 @@ AAB com.example.preflight versionCode 42 targetSdk 34: <span class="t-bad">BLOCK
         <p class="lead">Built on the official Google Play Developer API v3 and Play Developer Reporting API. Claude talks to the server over MCP; only the server ever touches the key.</p>
       </div>
       <div class="flow reveal">
-        <svg viewBox="0 0 980 300" role="img" aria-label="You send plain-English requests to Claude Code with the play-console skill, which calls the play-console MCP server over stdio. The server calls the Google Play APIs with service-account OAuth, re-reads Google's policy pages, and runs the build inspector. The key is read only by the server; Claude Code is blocked from it.">
-          <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor" style="color:var(--ink-3)"/></marker></defs>
-          <rect class="box" x="10" y="118" width="110" height="56" rx="28"/>
-          <text x="65" y="151" text-anchor="middle">You</text>
-          <path class="ar" d="M120 146h70" marker-end="url(#a)"/>
-          <text class="lab" x="155" y="136" text-anchor="middle">plain English</text>
-          <rect class="box v" x="192" y="110" width="190" height="72" rx="14"/>
-          <text x="287" y="141" text-anchor="middle" font-weight="600">Claude Code</text>
-          <text class="s" x="287" y="160" text-anchor="middle">+ play-console skill</text>
-          <path class="ar" d="M382 146h70" marker-end="url(#a)"/>
-          <text class="lab" x="417" y="136" text-anchor="middle">MCP · stdio</text>
-          <rect class="box v" x="454" y="110" width="200" height="72" rx="14"/>
-          <text x="554" y="141" text-anchor="middle" font-weight="600">play-console server</text>
-          <text class="s" x="554" y="160" text-anchor="middle">28 tools</text>
-          <path class="ar" d="M654 132 L750 56" marker-end="url(#a)"/>
-          <text class="lab" x="676" y="82">service-account OAuth</text>
-          <rect class="box g" x="752" y="22" width="216" height="64" rx="14"/>
-          <text x="860" y="50" text-anchor="middle" font-weight="600">Google Play APIs</text>
-          <text class="s" x="860" y="68" text-anchor="middle">Developer v3 · Reporting</text>
-          <path class="ar" d="M654 146h96" marker-end="url(#a)"/>
-          <text class="lab" x="702" y="138" text-anchor="middle">≤ every 12 h</text>
-          <rect class="box" x="752" y="116" width="216" height="60" rx="14"/>
-          <text x="860" y="142" text-anchor="middle" font-weight="600">Google's policy pages</text>
-          <text class="s" x="860" y="160" text-anchor="middle">official requirements</text>
-          <path class="ar" d="M654 160 L750 236" marker-end="url(#a)"/>
-          <text class="lab" x="676" y="214">before every upload</text>
-          <rect class="box" x="752" y="206" width="216" height="64" rx="14"/>
-          <text x="860" y="234" text-anchor="middle" font-weight="600">Build inspector</text>
-          <text class="s" x="860" y="252" text-anchor="middle">ZIP · protobuf · binary XML · ELF</text>
-          <rect class="box k" x="454" y="228" width="200" height="60" rx="14"/>
-          <text x="554" y="254" text-anchor="middle" font-weight="600">Service-account key</text>
-          <text class="s" x="554" y="272" text-anchor="middle">~/.play-console/creds</text>
-          <path class="ar" d="M554 228V184" marker-end="url(#a)"/>
-          <text class="lab" x="562" y="210">read only by the server</text>
-          <path class="ar x" d="M287 182 L452 252"/>
-          <text class="lab x" x="250" y="248">blocked: sandbox · deny rules · hook</text>
+        <svg viewBox="0 0 980 330" role="img" aria-label="You send plain-English requests to Claude Code with the play-console skill, which calls the play-console MCP server over stdio. The server calls the Google Play APIs with service-account OAuth, re-reads Google's policy pages at most every 12 hours, and runs the build inspector before every upload. The key is read only by the server; Claude Code is blocked from it.">
+          <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ah"/></marker></defs>
+          <rect class="box" x="10" y="128" width="110" height="56" rx="28"/>
+          <text x="65" y="161" text-anchor="middle" font-weight="600">You</text>
+          <path class="ar" d="M120 156h74" marker-end="url(#a)"/>
+          <text class="lab" x="157" y="144" text-anchor="middle">plain English</text>
+          <rect class="box v" x="198" y="120" width="180" height="72" rx="14"/>
+          <text x="288" y="151" text-anchor="middle" font-weight="600">Claude Code</text>
+          <text class="s" x="288" y="170" text-anchor="middle">+ play-console skill</text>
+          <path class="ar" d="M378 156h76" marker-end="url(#a)"/>
+          <text class="lab" x="417" y="144" text-anchor="middle">MCP · stdio</text>
+          <rect class="box v" x="458" y="120" width="190" height="72" rx="14"/>
+          <text x="553" y="151" text-anchor="middle" font-weight="600">play-console server</text>
+          <text class="s" x="553" y="170" text-anchor="middle">28 tools</text>
+
+          <path class="ar" d="M648 130 L756 54" marker-end="url(#a)"/>
+          <text class="lab" x="690" y="80" text-anchor="end">OAuth</text>
+          <rect class="box g" x="760" y="22" width="210" height="64" rx="14"/>
+          <text x="865" y="50" text-anchor="middle" font-weight="600">Google Play APIs</text>
+          <text class="s" x="865" y="68" text-anchor="middle">Developer v3 · Reporting</text>
+
+          <path class="ar" d="M648 156h108" marker-end="url(#a)"/>
+          <text class="lab" x="702" y="146" text-anchor="middle">≤ every 12 h</text>
+          <rect class="box" x="760" y="126" width="210" height="60" rx="14"/>
+          <text x="865" y="152" text-anchor="middle" font-weight="600">Google's policy pages</text>
+          <text class="s" x="865" y="170" text-anchor="middle">official requirements</text>
+
+          <path class="ar" d="M648 182 L756 258" marker-end="url(#a)"/>
+          <text class="lab" x="716" y="246" text-anchor="end">before upload</text>
+          <rect class="box" x="760" y="230" width="210" height="64" rx="14"/>
+          <text x="865" y="258" text-anchor="middle" font-weight="600">Build inspector</text>
+          <text class="s" x="865" y="276" text-anchor="middle">ZIP · protobuf · binary XML · ELF</text>
+
+          <rect class="box k" x="458" y="256" width="190" height="60" rx="14"/>
+          <text x="553" y="282" text-anchor="middle" font-weight="600">Service-account key</text>
+          <text class="s" x="553" y="300" text-anchor="middle">outside every project</text>
+          <path class="ar" d="M553 256V196" marker-end="url(#a)"/>
+          <text class="lab" x="561" y="230">read only by the server</text>
+
+          <path class="ar x" d="M288 192 L454 284"/>
+          <text class="lab x" x="236" y="262" text-anchor="middle">✕ blocked for Claude</text>
+          <text class="lab x" x="236" y="278" text-anchor="middle">sandbox · deny rules · hook</text>
         </svg>
       </div>
     </div>
@@ -595,11 +602,11 @@ play-console setup | update | uninstall</pre></div>
         <div class="panel reveal">
           <h3>Do these in Play Console</h3>
           <ul>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Create an app, or upload a brand-new app's first AAB</li>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>App content forms (except Data safety, via CSV)</li>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Paid-app pricing and country distribution</li>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Email-list testers (the API supports Google Groups)</li>
-            <li><svg aria-hidden="true"><use href="#i-x"/></svg>Custom listings, experiments, pre-registration, promo codes</li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Create an app, or upload a brand-new app's first AAB</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>App content forms (except Data safety, via CSV)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Paid-app pricing and country distribution</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Email-list testers (the API supports Google Groups)</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Custom listings, experiments, pre-registration, promo codes</span></li>
           </ul>
           <p>Google's API only returns reviews with text from about the last week. Windows isn't supported yet.</p>
         </div>
