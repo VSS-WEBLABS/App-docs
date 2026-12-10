@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaDays — Apps by Vishwajeet Singh Solanki</title>
+<meta name="description" content="AlphaDays is an independent app studio from India. GoBrief, Trackforce and Seamark: small, careful apps that respect your time and your data.">
+<meta property="og:title" content="AlphaDays — Apps by Vishwajeet Singh Solanki">
+<meta property="og:description" content="GoBrief, Trackforce and Seamark: small, careful apps that respect your time and your data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vss-weblabs.github.io/App-docs/">
+<meta name="theme-color" content="#F6F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0C0F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F4CDBE'/%3E%3Cstop offset='.5' stop-color='%23B8717B'/%3E%3Cstop offset='1' stop-color='%2394515B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2318151B'/%3E%3Cpath d='M32 13 49 51h-8l-3.6-8.4H26.6L23 51h-8L32 13Zm0 15.5-3 7.6h6L32 28.5Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("Gobrief/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Instrument Serif"; src: url("Gobrief/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist"; src: url("Gobrief/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+  :root {
+    color-scheme: light dark;
+    --bg: #F6F3EF; --bg2: #FFFFFF; --bg3: #EFEAE5;
+    --line: #E6E0DB; --line2: #D3CBC5;
+    --ink: #18151B; --ink2: #5A535E; --ink3: #7A727D;
+    --rose: #985761; --rose-soft: rgba(154,88,98,.09); --rose-line: rgba(154,88,98,.28);
+    --pos: #1A774C; --pos-soft: rgba(29,134,85,.10);
+    --amber: #8A5A0B; --amber-soft: rgba(196,132,20,.12);
+    --shadow: 0 1px 2px rgba(24,18,22,.04), 0 12px 32px rgba(24,18,22,.07);
+    --shadow-lift: 0 2px 4px rgba(24,18,22,.05), 0 22px 48px rgba(24,18,22,.12);
+    --glow: rgba(154,88,98,.13);
+    --rg: linear-gradient(135deg, #FCE5D9 0%, #E7AE9C 24%, #B8717B 47%, #F4CDBE 66%, #CC8E89 82%, #94515B 100%);
+    --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* per-app accents */
+    --gobrief: #C8902E; --trackforce: #985761; --seamark: #0B6F86;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D0C0F; --bg2: #17151A; --bg3: #211E25;
+      --line: #2A2630; --line2: #3B3641;
+      --ink: #F4EEE9; --ink2: #ACA4AE; --ink3: #8C8591;
+      --rose: #E9B6A6; --rose-soft: rgba(233,182,166,.12); --rose-line: rgba(233,182,166,.30);
+      --pos: #6FD3A0; --pos-soft: rgba(111,211,160,.13);
+      --amber: #F2C46D; --amber-soft: rgba(242,196,109,.13);
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.35);
+      --shadow-lift: 0 2px 4px rgba(0,0,0,.4), 0 22px 48px rgba(0,0,0,.5);
+      --glow: rgba(233,170,150,.11);
+      --gobrief: #E9B95A; --trackforce: #E9B6A6; --seamark: #5CC6DA;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+    position: relative; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 760px; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(48% 70% at 18% 0%, var(--glow), transparent 72%),
+      radial-gradient(40% 60% at 92% 12%, rgba(11,111,134,.08), transparent 70%);
+  }
+  img { display: block; max-width: 100%; }
+  svg { flex: none; }
+  a { color: var(--rose); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 10px; }
+
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 10; background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .container { padding: 0 28px; } }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: #18151B; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a { color: var(--ink2); text-decoration: none; font-size: 14.5px; padding: 7px 12px; border-radius: 999px; }
+  .nav a:hover { color: var(--ink); background: var(--bg3); }
+  .nav .hide-sm { display: none; }
+  @media (min-width: 600px) { .nav .hide-sm { display: inline-block; } }
+
+  /* Hero */
+  .hero { padding: 48px 0 28px; display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.15fr .85fr; padding: 72px 0 48px; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--rose); }
+  .eyebrow::before { content: ""; width: 20px; height: 1.5px; border-radius: 2px; background: var(--rg); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 9.5vw, 76px); line-height: 1; letter-spacing: -.015em; margin: 16px 0 20px; }
+  h1 em { font-style: italic; background: var(--rg); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .lede { font-size: 18px; color: var(--ink2); max-width: 34em; margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+  .btn-ghost { background: var(--bg2); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--line2); }
+
+  /* Hero visual: stacked app icons */
+  .stack { position: relative; height: 300px; max-width: 420px; width: 100%; margin: 0 auto; }
+  .stack .tile { position: absolute; width: 148px; height: 148px; border-radius: 36px; overflow: hidden; box-shadow: var(--shadow-lift); border: 1px solid rgba(255,255,255,.08); background: var(--bg2); }
+  .stack .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .stack .t1 { left: 4%; top: 64px; transform: rotate(-9deg); }
+  .stack .t2 { left: 50%; top: 12px; transform: translateX(-50%) rotate(2deg); z-index: 2; width: 172px; height: 172px; border-radius: 42px; }
+  .stack .t3 { right: 4%; top: 92px; transform: rotate(10deg); }
+  .stack .gobrief-tile { background: #0F0E12; display: grid; place-items: center; }
+  .stack .gobrief-tile img { width: 72%; height: 72%; object-fit: contain; }
+  .stack .label { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); font-size: 13.5px; white-space: nowrap; box-shadow: var(--shadow); z-index: 3; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 4px var(--pos-soft); }
+  @media (prefers-reduced-motion: no-preference) {
+    .stack .tile { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .stack:hover .t1 { transform: rotate(-13deg) translate(-8px, 4px); }
+    .stack:hover .t3 { transform: rotate(14deg) translate(8px, 4px); }
+    .stack:hover .t2 { transform: translateX(-50%) rotate(0deg) translateY(-6px); }
+  }
+
+  /* Sections */
+  section { scroll-margin-top: 24px; }
+  .section { padding: 56px 0; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 6vw, 46px); line-height: 1.05; letter-spacing: -.01em; margin: 10px 0 0; }
+  .section-head p { margin: 0; color: var(--ink2); max-width: 30em; }
+
+  /* App cards */
+  .apps { display: grid; gap: 18px; }
+  @media (min-width: 760px) { .apps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .apps { grid-template-columns: repeat(3, 1fr); } }
+  .app { --accent: var(--rose); position: relative; display: flex; flex-direction: column; padding: 22px; border-radius: 28px; border: 1px solid var(--line); background: var(--bg2); box-shadow: var(--shadow); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .app::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); opacity: .85; }
+  .app::after { content: ""; position: absolute; right: -80px; top: -100px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); pointer-events: none; }
+  .app:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line2); }
+  .app.gobrief { --accent: var(--gobrief); }
+  .app.trackforce { --accent: var(--trackforce); }
+  .app.seamark { --accent: var(--seamark); }
+  .app-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; position: relative; }
+  .app-icon { width: 64px; height: 64px; border-radius: 17px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.16); flex: none; background: var(--bg3); }
+  .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .app-icon.dark { background: #0F0E12; display: grid; place-items: center; }
+  .app-icon.dark img { width: 74%; height: 74%; object-fit: contain; }
+  .app h3 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.live { color: var(--pos); background: var(--pos-soft); }
+  .badge.soon { color: var(--amber); background: var(--amber-soft); }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .tagline { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 0 0 10px; }
+  .app p.desc { color: var(--ink2); margin: 0 0 16px; font-size: 15px; }
+  .features { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+  .features li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 14.5px; color: var(--ink); line-height: 1.5; }
+  .features svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+  .app-actions { margin-top: auto; display: grid; gap: 12px; }
+  .app-actions .btn { width: 100%; }
+  .app .btn-primary { background: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); font-size: 13px; text-decoration: none; background: var(--bg); }
+  .links a:hover { color: var(--ink); border-color: var(--line2); }
+  .links svg { width: 14px; height: 14px; }
+  .btn-disabled { background: var(--bg3); color: var(--ink3); border-color: var(--line); cursor: default; }
+
+  /* Principles */
+  .principles { display: grid; gap: 14px; }
+  @media (min-width: 760px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+  .principle { padding: 22px; border-radius: 22px; border: 1px solid var(--line); background: var(--bg2); }
+  .principle .ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 14px; }
+  .principle .ico svg { width: 21px; height: 21px; }
+  .principle h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+  .principle p { margin: 0; color: var(--ink2); font-size: 15px; }
+
+  /* About the author */
+  .author { position: relative; overflow: hidden; display: grid; gap: 28px; padding: 28px 22px; border-radius: 32px; background: linear-gradient(160deg, #221D24, #110F13); color: #F6EEE8; border: 1px solid rgba(246,238,232,.07); box-shadow: var(--shadow-lift); }
+  @media (min-width: 860px) { .author { grid-template-columns: auto 1fr; padding: 44px; gap: 40px; } }
+  .author::before { content: ""; position: absolute; right: -140px; top: -180px; width: 440px; height: 440px; background: radial-gradient(circle, rgba(233,170,150,.22), transparent 70%); pointer-events: none; }
+  .author::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 1.5px; background: var(--rg); opacity: .8; }
+  .avatar { position: relative; width: 112px; height: 112px; border-radius: 32px; display: grid; place-items: center; background: var(--rg); color: #2A1418; font-family: var(--serif); font-size: 50px; line-height: 1; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .author .eyebrow { color: #E9B6A6; }
+  .author h2 { color: #F6EEE8; margin-bottom: 4px; }
+  .role { margin: 0 0 16px; color: #CDBBB7; font-size: 15px; }
+  .author p.bio { color: #E3D6D1; margin: 0 0 14px; max-width: 40em; }
+  .author-links { display: grid; gap: 10px; margin-top: 22px; position: relative; }
+  @media (min-width: 600px) { .author-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .author-links a { display: grid; grid-template-columns: 38px 1fr 18px; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(246,238,232,.10); background: rgba(246,238,232,.04); color: #F6EEE8; text-decoration: none; transition: background .15s ease, border-color .15s ease; min-width: 0; }
+  .author-links a:hover { background: rgba(246,238,232,.08); border-color: rgba(246,238,232,.2); }
+  .author-links .li { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(233,182,166,.12); color: #E9B6A6; }
+  .author-links .li svg { width: 19px; height: 19px; }
+  .author-links .t { min-width: 0; }
+  .author-links strong { display: block; font-size: 14.5px; font-weight: 600; }
+  .author-links small { display: block; color: #BFAEAA; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .author-links .arrow { width: 16px; height: 16px; color: #BFAEAA; }
+
+  /* Contact */
+  .contact { display: grid; gap: 18px; align-items: center; padding: 28px 22px; border-radius: 28px; border: 1px solid var(--line); background: var(--bg2); box-shadow: var(--shadow); }
+  @media (min-width: 760px) { .contact { grid-template-columns: 1fr auto; padding: 34px 36px; } }
+  .contact h2 { font-size: clamp(30px, 5vw, 40px); margin: 8px 0 8px; }
+  .contact p { margin: 0; color: var(--ink2); }
+
+  /* Footer */
+  footer { padding: 40px 0 48px; color: var(--ink3); font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 24px; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot a { color: var(--ink2); text-decoration: none; }
+  .foot a:hover { color: var(--ink); }
+
+  /* Reveal on scroll */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">Skip to apps</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4.6 2.3a1.2 1.2 0 0 0-.6 1.05v17.3a1.2 1.2 0 0 0 .6 1.05l9.8-9.7-9.8-9.7Zm11.3 8.2 2.9-2.9L7.1 1.1l8.8 9.4Zm0 3-8.8 9.4 11.7-6.5-2.9-2.9Zm4.5-3.9-2.4-1.3-3.1 3.2 3.1 3.1 2.4-1.3c1-.6 1-2.2 0-2.8Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 4c-6 0-11 3.5-12.5 10L5 20M7.5 14h7c2.5-2 4.5-5.5 5.5-10M10 10.5h7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  </defs>
+</svg>
+
+<header class="container topbar">
+  <a class="brand" href="./" aria-label="AlphaDays home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4CDBE"/><stop offset=".5" stop-color="#E7AE9C"/><stop offset="1" stop-color="#B8717B"/></linearGradient></defs><path d="M32 6 54 58H43.5l-4.7-11.3H25.2L20.5 58H10L32 6Zm0 21-4.3 11h8.6L32 27Z" fill="url(#bm)"/></svg>
+    </span>
+    AlphaDays
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#apps">Apps</a>
+    <a class="hide-sm" href="#principles">Approach</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="container hero">
+    <div>
+      <p class="eyebrow">Independent app studio · India</p>
+      <h1>Small apps,<br>made with <em>care.</em></h1>
+      <p class="lede">AlphaDays builds focused mobile apps that respect your time and your data: book ideas in 15 minutes, money tracked privately on your phone, and documents that read beautifully.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#apps"><svg aria-hidden="true"><use href="#i-down"/></svg>Explore the apps</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.bookiepia.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>GoBrief on Google Play</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="tile t1"><img src="Trackforce/app-icon.png" alt="" width="148" height="148"></div>
+      <div class="tile t2 gobrief-tile"><img src="Gobrief/assets/brand/gobrief-mark.webp" alt="" width="128" height="128"></div>
+      <div class="tile t3"><img src="Seamark/app-icon.png" alt="" width="148" height="148"></div>
+      <span class="label"><span class="dot"></span>3 apps · Android first</span>
+    </div>
+  </div>
+
+  <!-- Apps -->
+  <section id="apps" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The apps</p>
+          <h2>What we make</h2>
+        </div>
+        <p>Each app has its own site and legal pages. Pick one to learn more, read its policies or request account deletion.</p>
+      </div>
+
+      <div class="apps">
+        <!-- GoBrief -->
+        <article class="app gobrief reveal">
+          <div class="app-top">
+            <div class="app-icon dark"><img src="Gobrief/assets/brand/gobrief-mark.webp" alt="GoBrief icon" width="64" height="64" loading="lazy"></div>
+            <div>
+              <h3>GoBrief</h3>
+              <span class="badge live">On Google Play</span>
+            </div>
+          </div>
+          <p class="tagline">Big ideas from the world's best books, in 15 minutes.</p>
+          <p class="desc">Hundreds of bestselling nonfiction books distilled into short briefs you can read or listen to.</p>
+          <ul class="features">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Read or listen to 15-minute book briefs</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quizzes that help the ideas stick</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Guided plans and curated tracks</li>
+          </ul>
+          <div class="app-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.bookiepia.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Get it on Google Play</a>
+            <div class="links">
+              <a href="Gobrief/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Website</a>
+              <a href="Gobrief/privacy-policy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+              <a href="Gobrief/terms-of-service.html"><svg aria-hidden="true"><use href="#i-doc"/></svg>Terms</a>
+              <a href="Gobrief/delete-account.html"><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete account</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Trackforce -->
+        <article class="app trackforce reveal">
+          <div class="app-top">
+            <div class="app-icon"><img src="Trackforce/app-icon.png" alt="Trackforce icon" width="64" height="64" loading="lazy"></div>
+            <div>
+              <h3>Trackforce</h3>
+              <span class="badge soon">Coming soon</span>
+            </div>
+          </div>
+          <p class="tagline">Your money, tracked on your phone.</p>
+          <p class="desc">A personal finance app that turns bank messages into entries, while your data stays on your device.</p>
+          <ul class="features">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bank and card SMS become transactions automatically</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Budgets, goals, investments and loans in one place</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Message text never leaves your phone</li>
+          </ul>
+          <div class="app-actions">
+            <a class="btn btn-primary" href="Trackforce/"><svg aria-hidden="true"><use href="#i-globe"/></svg>Visit Trackforce</a>
+            <div class="links">
+              <a href="Trackforce/privacy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+              <a href="Trackforce/terms.html"><svg aria-hidden="true"><use href="#i-doc"/></svg>Terms</a>
+              <a href="Trackforce/delete-account.html"><svg aria-hidden="true"><use href="#i-trash"/></svg>Delete account</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Seamark -->
+        <article class="app seamark reveal">
+          <div class="app-top">
+            <div class="app-icon"><img src="Seamark/app-icon.png" alt="Seamark icon" width="64" height="64" loading="lazy"></div>
+            <div>
+              <h3>Seamark</h3>
+              <span class="badge soon">Coming soon</span>
+            </div>
+          </div>
+          <p class="tagline">Markdown and diagrams, beautifully readable.</p>
+          <p class="desc">A reader for Markdown documents and Mermaid diagrams on Android and iOS. No account, no tracking.</p>
+          <ul class="features">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Open files, folders and shared links</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Renders Mermaid diagrams inline</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Collects no personal data; documents stay on your device</li>
+          </ul>
+          <div class="app-actions">
+            <span class="btn btn-disabled" aria-disabled="true">Store link coming soon</span>
+            <div class="links">
+              <a href="Seamark/privacy-policy.html"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section id="principles" class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Approach</p>
+          <h2>How we build</h2>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+          <h3>Private by default</h3>
+          <p>Collect only what an app needs. Where we can, your data stays on your phone and never touches a server.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-feather"/></svg></div>
+          <h3>Calm and focused</h3>
+          <p>Each app does one job well, with clean screens, light and dark themes, and no clutter.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></div>
+          <h3>Clear policies</h3>
+          <p>Plain-language privacy policies and terms, plus a simple way to delete your account and data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the author -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="author reveal">
+        <div class="avatar" aria-hidden="true">VS</div>
+        <div>
+          <p class="eyebrow">About the author</p>
+          <h2>Vishwajeet Singh Solanki</h2>
+          <p class="role">Founder &amp; developer, AlphaDays · India</p>
+          <p class="bio">I design and build every AlphaDays app myself, from the first sketch to the release on Google Play. I care about software that feels quiet and trustworthy: fast to open, easy to understand and honest about your data.</p>
+          <p class="bio">VSS WebLabs is where the apps' websites and documentation live. If you use one of the apps and have feedback or an idea, I'd love to hear from you.</p>
+          <div class="author-links">
+            <a href="https://github.com/Vishwajeet-solanki" target="_blank" rel="noopener">
+              <span class="li"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+              <span class="t"><strong>GitHub</strong><small>github.com/Vishwajeet-solanki</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="https://github.com/VSS-WEBLABS" target="_blank" rel="noopener">
+              <span class="li"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <span class="t"><strong>VSS WebLabs</strong><small>github.com/VSS-WEBLABS</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="Gobrief/">
+              <span class="li"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="t"><strong>GoBrief website</strong><small>Books, tracks and plans</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.bookiepia.app" target="_blank" rel="noopener">
+              <span class="li"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+              <span class="t"><strong>Google Play</strong><small>AlphaDays apps</small></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="contact reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Questions, feedback or data requests?</h2>
+          <p>Write any time. Support, privacy questions and account deletion requests all go to the same inbox.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:thealphadays@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>thealphadays@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div class="foot">
+    <span>© <span id="year">2026</span> AlphaDays · Made in India</span>
+    <nav aria-label="Footer">
+      <a href="Gobrief/">GoBrief</a>
+      <a href="Trackforce/">Trackforce</a>
+      <a href="Seamark/privacy-policy.html">Seamark</a>
+      <a href="mailto:thealphadays@gmail.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
